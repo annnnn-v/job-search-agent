@@ -1,7 +1,8 @@
 ---
 name: compare-jobs
-description: "Compare 2 job descriptions from the same company side by side: focus, seniority, track, skill overlap, salary, fit score, whether applying to both could hurt, and which role to prioritize. Use when the user provides or tags two job descriptions from one company, or asks which of two roles at a company to apply for. Not for a single job description (use /apply) and not for interview preparation."
+description: "Compare 2 job descriptions from the same company side by side: focus, seniority, track, skill overlap, salary, fit score, whether applying to both could hurt, and which role to prioritize. Runs only when the user types /compare-jobs, when they have two open roles at one company and are unsure which fits better. Not for a single job description (use /apply) and not for interview preparation."
 argument-hint: "[job description 1] [job description 2] | Country: Vietnam or Germany"
+disable-model-invocation: true
 ---
 
 # Compare Jobs

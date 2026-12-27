@@ -88,7 +88,7 @@ The rules cover Germany and Vietnam and four types of role. Change sections 2 an
 | `.claude/agents/cv-reviewer.md` | The separate CV reviewer |
 | `.claude/agents/application-reporter.md` | The read-only report agent |
 | `.claude/skills/application-report/` | Creates and saves the progress report |
-| `.claude/skills/compare-jobs/` | Compares two roles at the same company |
+| `.claude/skills/compare-jobs/` | Compares two roles at the same company, only when the user types `/compare-jobs` |
 | `.claude/skills/interview-prep/` | Interview preparation after an invitation |
 | `example/` | Fictional example of the review step |
 
