@@ -29,12 +29,13 @@ flowchart TD
     G --> H["Final CV and short re-check"]
     H --> I{"Approved by a person?"}
     I -- Changes needed --> H
-    I -- Yes --> J["Save files and update the tracker"]
+    I -- Yes --> J["Save files"]
     J --> K["Application result"]
-    K --> L["Look for patterns and suggest better rules"]
+    J -- "adds row: CV ready" --> T[("application-tracker.md")]
+    K -- "updates status" --> T
+    T -- "after a callback or rejection" --> L["Look for patterns and suggest better rules"]
     J -- writes --> S[("Shared files<br/>03-applications/<br/>Company_Role/")]
-    S -. "reads on demand" .-> P["interview-prep skill"]
-    K -. "only after a callback" .-> P
+    S -. "reads on demand" .-> P["interview-prep skill<br/>(only after a callback)"]
 ```
 
 ## Design decisions
@@ -47,6 +48,7 @@ flowchart TD
 | **Human approval** | Nothing is saved and no rule changes without a clear yes. |
 | **Check the files before saying "done"** | The agent must confirm that the files and the tracker row exist. |
 | **Interview preparation kept separate** | `/apply` follows fixed steps with approval points, while `interview-prep` runs only after a callback. They are connected through the files in `03-applications/Company_Role/`, so preparation starts from the approved CV and does not depend on an earlier chat. |
+| **One tracker for all results** | Every application has one row with its status, estimated score and main gap. Follow-up reminders and the search for patterns use the same data. |
 | **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. |
 
 ## Example
