@@ -72,9 +72,10 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 ## 10. Application Tracker
 - **Single source of truth:** `application-tracker.md` in the root folder. If it does not exist, create it with the columns below.
 - **Columns:** Date (YYYY-MM-DD), Company, Role, Country, Track, ATS Score, Status, Follow-up (YYYY-MM-DD), Notes.
-- **Status options:** `CV ready`, `Applied`, `Rejected`, `Callback`, `Offer`.
+- **Status options:** `CV ready`, `Applied`, `Rejected`, `Callback`, `Offer`, `Withdrawn`.
 - **When I approve a CV and the files are saved:** add one row with today's date and the status `CV ready`. In Notes, put the folder name, the review verdict and the main gap.
 - **When I confirm that I applied:** set the status to `Applied`, the date to the day I applied and Follow-up to 14 days later. Never set `Applied` without my confirmation.
+- **When I decide not to apply or withdraw:** set the status to `Withdrawn`, add the date and reason to Notes, and set Follow-up to `–`. Leave `Withdrawn` rows out of the pattern analysis.
 - **Follow-up reminders:** in your first reply of each session, check the tracker. If an `Applied` row has a follow-up date of today or earlier, tell me briefly and offer to draft a message. Never send it yourself. If nothing is due, do not mention it.
 - **No duplicates:** if the same company and role already has a row, ask before adding another.
 - **When I report a callback, rejection or offer:** update the status, add the date and any reason to Notes, and set Follow-up to `–`.
