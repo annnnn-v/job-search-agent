@@ -32,6 +32,9 @@ flowchart TD
     I -- Yes --> J["Save files and update the tracker"]
     J --> K["Application result"]
     K --> L["Look for patterns and suggest better rules"]
+    J -- writes --> S[("Shared files<br/>03-applications/<br/>Company_Role/")]
+    S -. "reads on demand" .-> P["interview-prep skill"]
+    K -. "only after a callback" .-> P
 ```
 
 ## Design decisions
@@ -43,6 +46,7 @@ flowchart TD
 | **Facts only** | Fixes may use only facts from the CV or the person's answers. Real gaps are named, not hidden. |
 | **Human approval** | Nothing is saved and no rule changes without a clear yes. |
 | **Check the files before saying "done"** | The agent must confirm that the files and the tracker row exist. |
+| **Interview preparation kept separate** | `/apply` follows fixed steps with approval points, while `interview-prep` runs only after a callback. They are connected through the files in `03-applications/Company_Role/`, so preparation starts from the approved CV and does not depend on an earlier chat. |
 | **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. |
 
 ## Example
