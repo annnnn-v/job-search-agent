@@ -24,6 +24,8 @@ I name the target track myself (see the input check in section 6). Position the 
 ## 4. Experience Filtering
 - Include only experience that is relevant to the target track.
 - Follow the include, exclude and job title rules in `profile.md`.
+- Use the company facts in `profile.md` in every CV, analysis and interview answer, even if a master CV says something else.
+- Include the personal projects in `profile.md` when the job description matches their conditions.
 - Put personal projects in a separate **Projects** section, never under work experience.
 - Do not claim results that were not measured.
 

@@ -23,6 +23,16 @@ Copy this file to `profile.md` and replace everything with your own details. `pr
 - **Leave out unless I ask:** [less relevant roles]
 - **Job title by country:** [only if your official title differs by market]
 
+## Company facts
+Facts that must always be described correctly, even if a master CV is out of date.
+- **[Company]:** [what it does, for whom, and terms that must not be shortened]
+  - **English description:** [exact wording]
+  - **German description:** [exact wording]
+
+## Personal projects
+- **[Project]:** [one or two accurate bullets]
+  - **Include when:** [for example, the job values AI literacy, process automation or system architecture]
+
 ## Grade
 - **German CVs:** `Note: X,X`
 - **English CVs:** `GPA: X.X (German scale, 1.0 = best)`
