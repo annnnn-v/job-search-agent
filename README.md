@@ -2,7 +2,7 @@
 
 An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has a separate agent review it and tracks the application. A person approves every CV before it is saved.
 
-It is made of written rules, a command, an agent and two skills. There is no application code.
+It is made of written rules, a command, two agents and three skills. There is no application code.
 
 > This is a cleaned version of a workflow I use myself. All personal data has been removed, and the example is fictional.
 
@@ -34,6 +34,8 @@ flowchart TD
     J -- "adds row: CV ready" --> T[("application-tracker.md")]
     K -- "updates status" --> T
     T -- "after a callback or rejection" --> L["Look for patterns and suggest better rules"]
+    T -- "every two weeks or on request" --> R["Report by a separate read-only agent"]
+    R -- suggestions --> L
     J -- writes --> S[("Shared files<br/>03-applications/<br/>Company_Role/")]
     S -. "reads on demand" .-> P["interview-prep skill<br/>(only after a callback)"]
 ```
@@ -49,6 +51,7 @@ flowchart TD
 | **Check the files before saying "done"** | The agent must confirm that the files and the tracker row exist. |
 | **Interview preparation kept separate** | `/apply` follows fixed steps with approval points, while `interview-prep` runs only after a callback. They are connected through the files in `03-applications/Company_Role/`, so preparation starts from the approved CV and does not depend on an earlier chat. |
 | **One tracker for all results** | Every application has one row with its status, estimated score and main gap. Follow-up reminders and the search for patterns use the same data. |
+| **Read-only report agent** | It can read the tracker but has no tools to change it. It shows the numbers behind every rate and calls a pattern from fewer than about 10 results an early signal. |
 | **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. |
 
 ## Example
@@ -71,6 +74,8 @@ The [`example`](example/) folder shows the review step with an invented person a
 [paste the full job description here]
 ```
 
+For a progress report, ask for an application report. To get one every two weeks, create a weekly scheduled task in the Claude desktop app that runs the `application-report` skill as a scheduled run. It stops by itself if the last report is less than 12 days old.
+
 The rules cover Germany and Vietnam and four types of role. Change sections 2 and 3 of `CLAUDE.md` for other markets or roles.
 
 ## Files
@@ -81,6 +86,8 @@ The rules cover Germany and Vietnam and four types of role. Change sections 2 an
 | `profile.example.md` | Template for personal details |
 | `.claude/commands/apply.md` | The `/apply` command, step by step |
 | `.claude/agents/cv-reviewer.md` | The separate CV reviewer |
+| `.claude/agents/application-reporter.md` | The read-only report agent |
+| `.claude/skills/application-report/` | Creates and saves the progress report |
 | `.claude/skills/compare-jobs/` | Compares two roles at the same company |
 | `.claude/skills/interview-prep/` | Interview preparation after an invitation |
 | `example/` | Fictional example of the review step |
