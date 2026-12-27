@@ -1,0 +1,85 @@
+# Architecture
+
+This page shows what each part does, which files it uses, how work is handed over, where a person decides and what happens when something fails. The [README](README.md) shows the workflow as a diagram.
+
+The system has **one main agent and two read-only sub-agents**. Commands and skills are not agents: they are written instructions that the main agent follows. A sub-agent works separately, with its own instructions and tools.
+
+## Parts and owners
+
+| Part | Type | Task | Starts when |
+|---|---|---|---|
+| **Main agent** | Agent | Runs every workflow, writes all files, talks to the user | The user writes to it |
+| **`/apply`** | Command | Job analysis, CV draft, final CV, saving | The user types it or pastes a job description to apply for |
+| **`cv-reviewer`** | Sub-agent | Reviews the CV as a recruiter and hiring manager | `/apply` reaches the review step |
+| **`compare-jobs`** | Skill | Compares two to four roles at one company | The user types `/compare-jobs` |
+| **`interview-prep`** | Skill | Prepares interview answers | The user reports a callback |
+| **`application-report`** | Skill | Checks and saves the progress report | The user asks, or a scheduled run starts it |
+| **`application-reporter`** | Sub-agent | Analyzes the tracker and writes the report text | `application-report` calls it |
+
+## Permissions matrix
+
+**R** = reads, **W** = creates or changes, **–** = does not use
+
+| Part | Rules | Profile and master CVs | Job descriptions | Applications | Tracker | Reports |
+|---|---|---|---|---|---|---|
+| **Main agent with `/apply`** | R, W after approval | R | R, W | R, W after approval | R, W | – |
+| **`cv-reviewer`** | – | – | R | R, CV draft only | – | – |
+| **Main agent with `compare-jobs`** | R | R | R | – | – | – |
+| **Main agent with `interview-prep`** | R | R | R | R | – | – |
+| **Main agent with `application-report`** | R | – | – | – | R | R, W new file only |
+| **`application-reporter`** | – | – | – | R | R | R |
+
+### What is enforced and what is only instructed
+
+| Limit | How it works |
+|---|---|
+| Sub-agents cannot change files | **Enforced:** they have no tools for writing or running commands |
+| `compare-jobs` cannot start by itself | **Enforced:** a setting allows only the user to start it |
+| Personal files stay out of Git | **Enforced** by `.gitignore`, unless someone adds them by force |
+| Which files a sub-agent reads | **Instructed:** its read tool could technically open other files |
+| Main agent never edits master CVs | **Instructed** |
+| Approval before saving or changing a rule | **Instructed**, in addition to the permission prompts in Claude Code |
+
+Instructions guide an AI model but do not guarantee its behavior. That is why the most important steps also need a person.
+
+## How information moves
+
+| From | To | What is passed on | How |
+|---|---|---|---|
+| User | `/apply` | Job description, country, track | Chat or saved file |
+| Main agent | `cv-reviewer` | Job description, CV draft, country and track only | Direct message, without the main agent's score or discussion |
+| `cv-reviewer` | Main agent | Verdict, score, red flags, fixes | Reply, shown unchanged to the user |
+| `/apply` | `interview-prep` | `summary.md` and `tailored-cv.md` | Files in `03-applications/Company_Role/` |
+| `/apply` | `application-report` | Status, score, main gap | `application-tracker.md` |
+| `application-reporter` | `application-report` | Report text | Reply, checked against the tracker and then saved |
+
+Later stages use saved files instead of an earlier chat. They can start in a new session and always use the approved version.
+
+## Where a person decides
+
+1. Country and track, before anything starts
+2. Whether to apply. The recommendation is only advice.
+3. The final CV, before it is saved
+4. Status changes, such as applied, callback or no reply
+5. Every rule change, including suggestions from the report
+
+The agent never sends an application or a message.
+
+## When something fails
+
+| Problem | What happens |
+|---|---|
+| Country, track or job description is missing | Stop and ask only for what is missing |
+| Master CV cannot be read | Stop and tell the user. Never write a CV from memory. |
+| `cv-reviewer` is not available | The main agent does the review and says that it was not independent |
+| A strong CV line needs a missing fact | Ask the user. Never invent it. |
+| `application-reporter` is not available | The main agent follows the same instructions and says so |
+| Report numbers do not match the tracker | Correct them and say which ones |
+| A scheduled report fails | The next weekly run tries again, because it looks at the date of the last saved report |
+| A file already exists | Ask before replacing it |
+| A file or tracker row is missing after saving | Say what is missing and fix it before calling the task complete |
+
+## Optional setup, not included here
+
+- **Scheduled report:** a weekly task in the Claude desktop app that starts `application-report`. It stops by itself if the last report is less than 12 days old.
+- **Rule backup:** a script that commits and pushes changed rule files after each reply. It never touches CVs, applications, reports or the tracker.

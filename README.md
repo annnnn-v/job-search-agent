@@ -40,6 +40,8 @@ flowchart TD
     S -. "reads on demand" .-> P["interview-prep skill<br/>(only after a callback)"]
 ```
 
+[ARCHITECTURE.md](ARCHITECTURE.md) shows each part's task, a permissions matrix, the handovers between stages and what happens when something fails.
+
 ## Design decisions
 
 | Decision | Why |
@@ -83,12 +85,13 @@ The rules cover Germany and Vietnam and four types of role. Change sections 2 an
 | Path | Purpose |
 |---|---|
 | `CLAUDE.md` | Rules for the whole workflow |
+| `ARCHITECTURE.md` | Parts, permissions, handovers and failures |
 | `profile.example.md` | Template for personal details |
 | `.claude/commands/apply.md` | The `/apply` command, step by step |
 | `.claude/agents/cv-reviewer.md` | The separate CV reviewer |
 | `.claude/agents/application-reporter.md` | The read-only report agent |
 | `.claude/skills/application-report/` | Creates and saves the progress report |
-| `.claude/skills/compare-jobs/` | Compares two roles at the same company, only when the user types `/compare-jobs` |
+| `.claude/skills/compare-jobs/` | Compares two to four roles at the same company, only when the user types `/compare-jobs` |
 | `.claude/skills/interview-prep/` | Interview preparation after an invitation |
 | `example/` | Fictional example of the review step |
 

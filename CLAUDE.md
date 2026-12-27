@@ -31,6 +31,7 @@ I name the target track myself (see the input check in section 6). Position the 
 
 ## 5. Master CVs
 - `profile.md` says which master CV to use for each country and language. Read it, and never edit it.
+- If the master CV cannot be read, stop and tell me. Never write a CV from memory.
 - Take the contact line from `profile.md`.
 - **Rewrite the profile text for every job.** Remove wording that does not fit this job.
 - In the fit check, say whether I am over, under or within the years of experience the job asks for.
@@ -90,5 +91,6 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 
 ## 11. Operating Rules
 - **Root-cause fixes:** when I correct a mistake, fix it, then ask whether a rule should change so it does not happen again.
+- **Keep `ARCHITECTURE.md` correct:** update it whenever an agent, skill, command, permission or handover changes.
 - **Skill extraction:** after a new multi-step workflow succeeds, offer to save it as a skill.
 - **Evidence-based completion:** never call an application complete until you have checked that `03-applications/Company_Role/` contains `summary.md` and `tailored-cv.md`, and that the tracker row exists.
