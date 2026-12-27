@@ -74,11 +74,13 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 ## 10. Application Tracker
 - **Single source of truth:** `application-tracker.md` in the root folder. If it does not exist, create it with the columns below.
 - **Columns:** Date (YYYY-MM-DD), Company, Role, Country, Track, ATS Score, Status, Follow-up (YYYY-MM-DD), Notes.
-- **Status options:** `CV ready`, `Applied`, `Rejected`, `Callback`, `Offer`, `Withdrawn`.
+- **Status options:** `CV ready`, `Applied`, `Rejected`, `Callback`, `Offer`, `No reply`, `Withdrawn`.
 - **When I approve a CV and the files are saved:** add one row with today's date and the status `CV ready`. In Notes, put the folder name, the review verdict and the main gap.
 - **When I confirm that I applied:** set the status to `Applied`, the date to the day I applied and Follow-up to 14 days later. Never set `Applied` without my confirmation.
 - **When I decide not to apply or withdraw:** set the status to `Withdrawn`, add the date and reason to Notes, and set Follow-up to `–`. Leave `Withdrawn` rows out of the pattern analysis.
-- **Follow-up reminders:** in your first reply of each session, check the tracker. If an `Applied` row has a follow-up date of today or earlier, tell me briefly and offer to draft a message. Never send it yourself. If nothing is due, do not mention it.
+- **Follow-up reminders:** in your first reply of each session, check the tracker. If an `Applied` row has a Follow-up date of today or earlier, name the application and ask me for an update: callback, rejection, offer, still waiting or no reply. Only remind me; do not offer to draft a message. If nothing is due, do not mention it.
+  - **No reply:** set the Status to `No reply`, add the date to Notes and set Follow-up to `–`. Only do this when I confirm it. If the company answers later, update the Status as usual.
+  - **Still waiting:** keep `Applied` and set Follow-up to 14 days from today.
 - **No duplicates:** if the same company and role already has a row, ask before adding another.
 - **When I report a callback, rejection or offer:** update the status, add the date and any reason to Notes, and set Follow-up to `–`.
 - **Progress report:** use the `application-report` skill when I ask for a report, or in a scheduled run if I set one up. It has the read-only `application-reporter` agent analyze the tracker and saves the result in `04-reports/YYYY-MM-DD.md`. It never changes the tracker or the rules. I decide which suggestions to accept.

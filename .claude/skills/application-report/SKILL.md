@@ -16,5 +16,5 @@ description: "Progress report on all job applications: numbers, callback rate, f
 ## Rules
 - The report file is the only file this skill creates. Never change the tracker, CVs, job descriptions or `CLAUDE.md`.
 - Change a rule only after the user approves the exact wording.
-- Never send a message. If a follow-up is due, offer to draft one.
+- Never send a message. If a follow-up is due, ask the user for an update on that application.
 - Reports contain personal data. Never commit or publish them.

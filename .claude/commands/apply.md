@@ -49,6 +49,6 @@ Verify all three inputs before any analysis, research or drafting:
 
 **Later: when I apply or report a result**
 - When I confirm that I applied, change that row's Status to `Applied` and the Date to the day I applied, and set Follow-up to 14 days later.
-- When I tell you about a callback, rejection or offer, update that row's Status in `application-tracker.md`. After a callback or rejection, also analyze patterns across the tracker and suggest improvements to `CLAUDE.md` (section 10). Change `CLAUDE.md` only after I approve.
+- When I tell you about a callback, rejection, offer or no reply, update that row's Status in `application-tracker.md`. After a callback or rejection, also analyze patterns across the tracker and suggest improvements to `CLAUDE.md` (section 10). Change `CLAUDE.md` only after I approve.
 
 Never edit the master CVs. Do not add interview preparation.
