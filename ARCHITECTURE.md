@@ -83,3 +83,4 @@ The agent never sends an application or a message.
 
 - **Scheduled report:** a weekly task in the Claude desktop app that starts `application-report`. It stops by itself if the last report is less than 12 days old.
 - **Rule backup:** a script that commits and pushes changed rule files after each reply. It never touches CVs, applications, reports or the tracker.
+- **Check before publishing:** a script that searches this repository for personal words, company names from the tracker, email addresses and phone numbers. If it finds one, it stops before committing anything.
