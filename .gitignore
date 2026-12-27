@@ -1,0 +1,12 @@
+# Personal data: never commit
+/profile.md
+/01-base-cvs/
+/02-job-descriptions/
+/03-applications/
+/application-tracker.md
+/archive/
+
+# Local settings
+/.claude/settings.local.json
+/.claude/hooks/
+.DS_Store
