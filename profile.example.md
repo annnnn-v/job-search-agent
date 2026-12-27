@@ -32,6 +32,7 @@ Facts that must always be described correctly, even if a master CV is out of dat
 ## Personal projects
 - **[Project]:** [one or two accurate bullets]
   - **Include when:** [for example, the job values AI literacy, process automation or system architecture]
+  - **Link:** [public link, and when to leave it out]
 
 ## Grade
 - **German CVs:** `Note: X,X`
