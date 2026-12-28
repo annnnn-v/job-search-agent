@@ -21,7 +21,7 @@ Ask only for what I have not given yet, in one message. Say that I can skip anyt
 1. Which countries do I apply in, in which languages, and what is my level in each language?
 2. Which types of role do I apply for, and at what level?
 3. Which CV should be used for each country and language? A file in `01-base-cvs/` or a link.
-4. What is my contact line for each country?
+4. What is my contact line for each country? If I live somewhere else, is there a fixed sentence about my location that the CV should use?
 5. Can I work in each country without sponsorship? Say that this is used only for the fit check and does not go in the CV unless I ask. Do not ask for my nationality, document numbers or copies of documents.
 6. How much relevant experience do I have, since when, and what should be left out?
 7. Are there company facts, personal projects or grade rules that must always be followed?

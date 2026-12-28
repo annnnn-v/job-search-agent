@@ -24,6 +24,7 @@ The types of role you apply for. Use one short letter or name for each. The rows
 - **Germany:** alex.example@example.com | +49 000 000 000 | Berlin, Germany
   - In German-language CVs, write "Berlin, Deutschland".
 - **Vietnam:** alex.example@example.com | +84 00 000 0000 | Ho Chi Minh City, Vietnam
+- **Location sentence (optional):** [for each country, one fixed sentence that ends the CV profile, for example if you live abroad: "Currently based in Germany. Please contact me by email to arrange an interview."]
 
 ## Languages
 - **Levels:** [for example, English C1, German B2]
