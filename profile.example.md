@@ -53,6 +53,7 @@ Used only to check whether you meet a job's requirements.
 ## Include and exclude
 - **Always include:** [relevant roles]
 - **Leave out unless I ask:** [less relevant roles]
+- **Bullets per job (approximate):** [for example, 6-7 for the current job, 4-5 for the previous one, 2-3 for short or part-time jobs]
 - **Job title by country:** [only if your official title differs by market]
 
 ## Company facts

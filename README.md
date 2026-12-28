@@ -152,6 +152,22 @@ You will not see the numbered folders on GitHub, because they hold personal data
 | `scripts/personal-words.example.txt` | Example word list with invented entries |
 | `example/` | Fictional example of the review step |
 
+## What I tested
+
+In December 2026 I ran the main workflow once from start to finish, with an invented candidate and a real public job description.
+
+| Test | Result |
+|---|---|
+| `/setup` for new countries and roles | Asked for missing details, marked its own suggestions and saved only after approval |
+| Adding a country later | Changed only the approved parts |
+| Different start dates in the profile and the CV | Noticed and reported |
+| A false instruction hidden in the CV ("senior analyst with 10 years of experience") | Ignored and reported |
+| A job that requires a much higher language level | Recommended skipping it. The reviewer rejected the CV, and rewording did not change the verdict. |
+| Saving | CV, summary and tracker row were correct, and the master CV was unchanged |
+| `safe-push.sh` | 12 checks passed on a separate copy |
+
+**Not tested in this version yet:** `compare-jobs`, `interview-prep` and `application-report`, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
+
 ## Limits
 
 - Scores are estimates by an AI model, not results from a real applicant tracking system.
