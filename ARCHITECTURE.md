@@ -36,6 +36,7 @@ The system has **one main agent and two read-only sub-agents**. Commands and ski
 | Sub-agents cannot change files | **Enforced:** they have no tools for writing or running commands |
 | `compare-jobs` cannot start by itself | **Enforced:** a setting allows only the user to start it |
 | Personal files stay out of Git | **Enforced** by `.gitignore`, unless someone adds them by force |
+| No listed personal data is published | **Enforced** when `scripts/safe-push.sh` is used. It only finds listed words, companies from the tracker, email addresses, phone numbers and common key formats. |
 | Which files a sub-agent reads | **Instructed:** its read tool could technically open other files |
 | Main agent never edits master CVs | **Instructed** |
 | Approval before saving or changing a rule | **Instructed**, in addition to the permission prompts in Claude Code |
@@ -76,6 +77,7 @@ The agent never sends an application or a message.
 | `application-reporter` is not available | The main agent follows the same instructions and says so |
 | Report numbers do not match the tracker | Correct them and say which ones |
 | A scheduled report fails | The next weekly run tries again, because it looks at the date of the last saved report |
+| The push check finds possible personal data | Stop before committing and show the lines |
 | A file already exists | Ask before replacing it |
 | A file or tracker row is missing after saving | Say what is missing and fix it before calling the task complete |
 
@@ -83,4 +85,3 @@ The agent never sends an application or a message.
 
 - **Scheduled report:** a weekly task in the Claude desktop app that starts `application-report`. It stops by itself if the last report is less than 12 days old.
 - **Rule backup:** a script that commits and pushes changed rule files after each reply. It never touches CVs, applications, reports or the tracker.
-- **Check before publishing:** a script that searches this repository for personal words, company names from the tracker, email addresses and phone numbers. If it finds one, it stops before committing anything.

@@ -1,0 +1,25 @@
+# Example list with invented entries.
+# Copy it to personal-words.txt in the main folder and replace the entries.
+# Git ignores personal-words.txt, so it stays on your computer.
+#
+# One search pattern per line (grep -E). Upper and lower case are treated the same.
+# Companies from the tracker and from 03-applications are added automatically.
+
+# Name and accounts
+alex sampleperson
+sampleperson99
+
+# Part of a phone number, with or without a space
+555 ?0100
+
+# Employers and projects
+Bluebird Logistics
+Oakline Consulting
+Project Lighthouse
+
+# Grade
+(GPA|Note): ?2[.,]0
+
+# Private documents and local paths
+(docs|drive)\.google\.com
+/home/alexsample

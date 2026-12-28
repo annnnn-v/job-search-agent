@@ -2,7 +2,7 @@
 
 An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has a separate agent review it and tracks the application. A person approves every CV before it is saved.
 
-It is made of written rules, a command, two agents and three skills. There is no application code.
+It is made of written rules, a command, two agents and three skills. There is no application code, only one small safety script.
 
 > This is a cleaned version of a workflow I use myself. All personal data has been removed, and the example is fictional.
 
@@ -54,6 +54,7 @@ flowchart TD
 | **Interview preparation kept separate** | `/apply` follows fixed steps with approval points, while `interview-prep` runs only after a callback. They are connected through the files in `03-applications/Company_Role/`, so preparation starts from the approved CV and does not depend on an earlier chat. |
 | **One tracker for all results** | Every application has one row with its status, estimated score and main gap. Follow-up reminders and the search for patterns use the same data. |
 | **Read-only report agent** | It can read the tracker but has no tools to change it. It shows the numbers behind every rate and calls a pattern from fewer than about 10 results an early signal. |
+| **Check before publishing** | A script searches files, file names and commits for listed words, companies from the tracker, email addresses and phone numbers. If it finds one, it stops before committing. |
 | **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. |
 
 ## Example
@@ -78,6 +79,11 @@ The [`example`](example/) folder shows the review step with an invented person a
 
 For a progress report, ask for an application report. To get one every two weeks, create a weekly scheduled task in the Claude desktop app that runs the `application-report` skill as a scheduled run. It stops by itself if the last report is less than 12 days old.
 
+If you keep your copy on GitHub, check it for personal data before every push:
+
+1. Copy `scripts/personal-words.example.txt` to `personal-words.txt` in the main folder and replace the invented entries with your own words.
+2. Run `scripts/safe-push.sh --check` to check only, or `scripts/safe-push.sh "message"` to check, commit and push.
+
 The rules cover Germany and Vietnam and four types of role. Change sections 2 and 3 of `CLAUDE.md` for other markets or roles.
 
 ## Files
@@ -93,6 +99,8 @@ The rules cover Germany and Vietnam and four types of role. Change sections 2 an
 | `.claude/skills/application-report/` | Creates and saves the progress report |
 | `.claude/skills/compare-jobs/` | Compares two to four roles at the same company, only when the user types `/compare-jobs` |
 | `.claude/skills/interview-prep/` | Interview preparation after an invitation |
+| `scripts/safe-push.sh` | Stops a push if it finds personal data |
+| `scripts/personal-words.example.txt` | Example word list with invented entries |
 | `example/` | Fictional example of the review step |
 
 ## Limits

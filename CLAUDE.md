@@ -8,6 +8,7 @@
 - **One name per application:** use the same `Company_Role` name (for example `ExampleCo_IT-Project-Manager`) for the job description file and the application folder.
 - **Save only after I approve** the CV in the chat. Then add a row to `application-tracker.md` (section 10).
 - Show the full analysis and CV text in the chat first.
+- **Before publishing:** push only with `scripts/safe-push.sh`. If it stops, fix the cause. Never remove a word from `personal-words.txt` without asking me.
 - **Keep personal data private:** never commit `profile.md`, CVs, job descriptions, applications, reports or the tracker.
 
 ## 2. Target Tracks and Seniority
