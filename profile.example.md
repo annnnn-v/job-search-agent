@@ -25,6 +25,20 @@ The types of role you apply for. Use one short letter or name for each. The rows
   - In German-language CVs, write "Berlin, Deutschland".
 - **Vietnam:** alex.example@example.com | +84 00 000 0000 | Ho Chi Minh City, Vietnam
 
+## Languages
+- **Levels:** [for example, English C1, German B2]
+- **Application languages:** [which languages you apply in, for each country]
+
+## Work permit
+Used only to check whether you meet a job's requirements.
+
+| Country | Status |
+|---|---|
+| Germany | [for example, no sponsorship needed, permit until a date, or sponsorship needed] |
+| Vietnam | [status] |
+
+- **Show in the CV:** no, unless I ask for it
+
 ## Master CVs
 | Use for | File or link |
 |---|---|

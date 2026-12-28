@@ -29,7 +29,7 @@ If `profile.md` does not exist, ask me to run `/setup` and stop. Otherwise, veri
 
 **Part 1: analysis, then stop**
 1. Job description breakdown: core requirements, likely pain points, ATS keywords. Use the track I gave; if the job description clearly fits another track better, tell me, but do not switch without my approval.
-2. Deal-breaker check: list the stated must-haves (such as degree, language, licence, years of experience, location, work permit) as met, not met or unknown. Recommend **apply, maybe or skip**, with the reason. This is advice only: always continue with the next steps and optimize the CV fully, unless I tell you to stop.
+2. Deal-breaker check: list the stated must-haves (such as degree, language, licence, years of experience, location, work permit) as met, not met or unknown. Use the languages and work permit in `profile.md`. Recommend **apply, maybe or skip**, with the reason. This is advice only: always continue with the next steps and optimize the CV fully, unless I tell you to stop.
 3. Market salary range with sources, and skill match with gaps.
 4. Ask 2-3 clarifying questions, including any unknown must-have. **Stop and wait for my answers.**
 
