@@ -33,6 +33,7 @@
 - If the master CV cannot be read, stop and tell me. Never write a CV from memory.
 - Take the contact line from `profile.md`.
 - **Location sentence:** if `profile.md` has one for the country, end the CV profile with exactly that text, always in bold. In that case, do not add a start date, availability or relocation anywhere else in the CV, even if the reviewer suggests it.
+  - **Exception:** if the job description requires a working condition, such as on-call duty, shifts or travel, and I confirmed it, add it in a few words under Core Competencies. This does not include a start date, relocation or on-site availability.
 - **Rewrite the profile text for every job.** Remove wording that does not fit this job.
 - **Languages and work permit:** compare the job's requirements with my levels and status in `profile.md`. If the profile does not say, treat it as unknown and ask me. Never put the work permit in a CV unless the profile or I say so, and do not send it to the reviewer.
 - In the fit check, say whether I am over, under or within the years of experience the job asks for.
