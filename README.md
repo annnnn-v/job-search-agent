@@ -27,7 +27,8 @@ flowchart TD
     D --> E["Clarifying questions"]
     E --> F["Tailored CV draft"]
     F --> G["Review by a separate agent"]
-    G --> H["Final CV"]
+    G --> RQ["User answers the reviewer's open questions"]
+    RQ --> H["Final CV"]
     H --> FC["Fact check by a separate agent"]
     FC --> RC["Corrections and short re-check"]
     RC --> I{"Approved by a person?"}
@@ -180,7 +181,7 @@ In December 2026 I ran the main workflow once from start to finish, with an inve
 | `active-time.py` | Correct for an invented session log with a question, a break and another topic |
 | `cv-fact-checker` in the review steps of `/apply`, with an invented candidate | Found all 8 planted false claims and flagged nothing that was true. Most errors were clear, so subtler ones could still get through. |
 
-**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, the KPI log, a full `/apply` run from setup to saving with the fact check included, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
+**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, the KPI log, a full `/apply` run from setup to saving with the fact check included, the newest wording for the clarifying questions, and the stop for the reviewer's questions. One successful run does not guarantee the same result every time.
 
 ## Limits
 

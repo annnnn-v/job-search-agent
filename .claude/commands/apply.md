@@ -29,27 +29,30 @@ If `profile.md` does not exist, ask me to run `/setup` and stop. Otherwise, veri
 
 **Part 1: analysis, then stop**
 1. Job description breakdown: core requirements, likely pain points, ATS keywords. Use the track I gave; if the job description clearly fits another track better, tell me, but do not switch without my approval.
-2. Deal-breaker check: list the stated must-haves (such as degree, language, licence, years of experience, location, work permit) as met, not met or unknown. Use the languages and work permit in `profile.md`. Recommend **apply, maybe or skip**, with the reason. This is advice only: always continue with the next steps and optimize the CV fully, unless I tell you to stop.
+2. Deal-breaker check: list the stated must-haves (such as degree, language, licence, years of experience, location, work permit) as met, not met or unknown. Use the languages and work permit in `profile.md`. Give a first recommendation, **apply, maybe or skip**, with the reason. This is advice only: always continue with the next steps and optimize the CV fully, unless I tell you to stop.
 3. Market salary range with sources, and skill match with gaps.
 4. Ask 2-3 questions, each about one thing and each based on a specific requirement in this job description. Start with the most important requirements that my CV does not clearly prove, and ask for the missing example, result or number. Name the requirement in the question. If an unknown must-have, such as working hours or location, could rule out the job, ask about that first. Never ask general questions, or anything that `profile.md`, the master CV or my earlier answers already say. **Stop and wait for my answers.**
    - If the biggest gap was already answered earlier, do not ask again. Say in one line what I answered and that it remains a gap.
    - For questions about an example, result or number, ask me to type the answer in the chat. Use ready-made options only for yes/no or either/or questions.
 
-**Part 2: draft and quality gate, then stop**
+**Part 2: draft, review and questions, then stop**
+- **Clear recommendation:** after my answers to the clarifying questions, and again with the final CV, state **Apply** or **Do not apply** in the first line, with the main reason. Give the chances separately. Use "maybe" only if a named missing fact decides it.
+
 5. Read the matching master CV (`CLAUDE.md`, section 5) and draft the tailored CV in the chat. Follow the title, profile, filtering, GPA and layout rules.
 6. Under the draft, list anything you left out, toned down or could not confirm. Never invent facts, numbers or tools.
-7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description, the CV draft, and the country and track with their rows from `profile.md`, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes. Then write the final polished CV.
+7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description, the CV draft, and the country and track with their rows from `profile.md`, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes.
+8. **Reviewer questions:** after the first review, show the result unchanged, then list the reviewer's open questions, leaving out any I have already answered. **Stop and wait for my answers.** Only then write the final CV, using my answers and the reviewer's fixes, and send it for the fact check and the one re-check. If no question is open, continue without stopping.
    - **Fact check:** before the re-check, have the separate `cv-fact-checker` agent compare the final CV with the master CV, `profile.md` and my answers. Show its result unchanged. Correct or remove every unsupported claim, or ask me if a fact is missing. Then send the corrected CV to the reviewer for the re-check. If I later ask for a change that adds a new fact, check that line again. If the agent is not available, do the check yourself and say that it was not independent.
    - **Re-check:** have the same reviewer re-check the corrected CV once for the updated verdict and score.
-8. Ask me to approve the final polished CV or request changes. **Do not save anything yet.**
+9. Start with the clear recommendation, then ask me to approve the final polished CV or request changes. **Do not save anything yet.**
 
 **Part 3: save, only after I approve**
-9. Create these as new files. If one already exists, ask first.
+10. Create these as new files. If one already exists, ask first.
    - `02-job-descriptions/Company_Role.txt`, only if the job description was pasted
    - `03-applications/Company_Role/summary.md`
    - `03-applications/Company_Role/tailored-cv.md`
-10. Automatically append one row to `application-tracker.md` with today's date and the Status `CV ready`, following `CLAUDE.md`, section 10. Also run `python3 scripts/active-time.py` and add one row to `kpi-log.md`, following `CLAUDE.md`, section 10. Tell me the rows were added, and remind me to tell you when I have applied.
-11. If I later change the CV, offer to update `tailored-cv.md` so that both versions match.
+11. Automatically append one row to `application-tracker.md` with today's date and the Status `CV ready`, following `CLAUDE.md`, section 10. Also run `python3 scripts/active-time.py` and add one row to `kpi-log.md`, following `CLAUDE.md`, section 10. Tell me the rows were added, and remind me to tell you when I have applied.
+12. If I later change the CV, offer to update `tailored-cv.md` so that both versions match.
 
 **If I stop before a CV is approved:** run `python3 scripts/active-time.py` and add one row to `kpi-log.md` with the approval type `Stopped`.
 

@@ -46,7 +46,8 @@ If any input is missing or ambiguous, **stop** and ask only for what is missing.
 
 When all three are clear, run these steps. The detailed order is in `.claude/commands/apply.md`:
 1. **Job description breakdown:** core requirements, likely pain points, ATS keywords.
-2. **Market and fit check:** stated must-haves first, then the salary range and skill match with gaps. Recommend apply, maybe or skip.
+2. **Market and fit check:** stated must-haves first, then the salary range and skill match with gaps. Give a first recommendation: apply, maybe or skip.
+   - **Clear recommendation:** after my answers to the clarifying questions, and again with the final CV, state **Apply** or **Do not apply** in the first line, with the main reason. Give the chances separately. Use "maybe" only if a named missing fact decides it.
    - **The recommendation is advice only; I decide.** Flag deal-breakers clearly, then continue and optimize the CV as fully as the facts allow, unless I tell you to stop.
 3. **Clarifying questions:** ask 2-3 questions, each about one thing and each based on a specific requirement in this job description. Start with the most important requirements that my CV does not clearly prove, and ask for the missing example, result or number. Name the requirement in the question. If an unknown must-have, such as working hours or location, could rule out the job, ask about that first. Never ask general questions, or anything that `profile.md`, the master CV or my earlier answers already say. Wait for my answers.
    - If the biggest gap was already answered earlier, do not ask again. Say in one line what I answered and that it remains a gap.
@@ -55,7 +56,8 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 5. **Quality gate (mandatory):** in the same reply, have the separate `cv-reviewer` agent review the draft.
    - **Give the agent only** the full job description, the full CV draft, and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.
    - **Show its verdict, score, red flags and fixes unchanged.** If you disagree with a point, say so separately and why.
-   - **Final CV:** write the complete CV with the fixes included.
+   - **Reviewer questions:** after the first review, show the result unchanged, then list the reviewer's open questions, leaving out any I have already answered. **Stop and wait for my answers.** Only then write the final CV, using my answers and the reviewer's fixes, and send it for the fact check and the one re-check. If no question is open, continue without stopping.
+   - **Final CV:** write the complete CV with my answers and the fixes included.
    - **Fact check:** before the re-check, have the separate `cv-fact-checker` agent compare the final CV with the master CV, `profile.md` and my answers. Show its result unchanged. Correct or remove every unsupported claim, or ask me if a fact is missing. Then send the corrected CV to the reviewer for the re-check. If I later ask for a change that adds a new fact, check that line again. If the agent is not available, do the check yourself and say that it was not independent.
    - **Re-check:** the same reviewer gives an updated verdict and score once.
    - **If the reviewer is not available,** run the review yourself and say that it was not independent.

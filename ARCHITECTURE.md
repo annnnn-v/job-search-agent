@@ -57,7 +57,8 @@ Instructions guide an AI model but do not guarantee its behavior. That is why th
 | User | `/apply` | Job description, country, track | Chat or saved file |
 | `/setup` | All later stages | Countries, tracks and personal facts | `profile.md` |
 | Main agent | `cv-reviewer` | Job description, CV draft, country and track with their guidance only | Direct message, without the main agent's score or discussion |
-| `cv-reviewer` | Main agent | Verdict, score, red flags, fixes | Reply, shown unchanged to the user |
+| `cv-reviewer` | Main agent | Verdict, score, red flags, fixes, open questions | Reply, shown unchanged to the user |
+| User | Main agent | Answers to the reviewer's open questions | Chat, before the final CV is written |
 | Main agent | `cv-fact-checker` | Final CV, master CV, path to `profile.md`, the user's answers | Direct message, without the job description |
 | `cv-fact-checker` | Main agent | Number and list of unsupported claims | Reply, shown unchanged to the user |
 | `/apply` | `interview-prep` | `summary.md` and `tailored-cv.md` | Files in `03-applications/Company_Role/` |
@@ -72,10 +73,11 @@ Later stages use saved files instead of an earlier chat. They can start in a new
 1. Which role to apply for, if a company has several
 2. Country and track, before anything starts
 3. Whether to apply. The recommendation is only advice.
-4. The final CV, before it is saved
-5. Status changes, such as applied, callback or no reply
-6. Every rule change, including suggestions from the report
-7. Whether something is personal, when the agent is not sure
+4. How to answer the reviewer's open questions, before the final CV is written
+5. The final CV, before it is saved
+6. Status changes, such as applied, callback or no reply
+7. Every rule change, including suggestions from the report
+8. Whether something is personal, when the agent is not sure
 
 The agent never sends an application or a message.
 
