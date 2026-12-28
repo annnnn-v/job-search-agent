@@ -9,6 +9,7 @@ The system has **one main agent and two read-only sub-agents**. Commands and ski
 | Part | Type | Task | Starts when |
 |---|---|---|---|
 | **Main agent** | Agent | Runs every workflow, writes all files, talks to the user | The user writes to it |
+| **`/setup`** | Command | Creates or updates `profile.md`, the folders and the empty tracker | The user types `/setup` |
 | **`/apply`** | Command | Job analysis, CV draft, final CV, saving | The user types it or pastes a job description to apply for |
 | **`cv-reviewer`** | Sub-agent | Reviews the CV as a recruiter and hiring manager | `/apply` reaches the review step |
 | **`compare-jobs`** | Skill | Compares two to four roles at one company | The user types `/compare-jobs` |
@@ -23,6 +24,7 @@ The system has **one main agent and two read-only sub-agents**. Commands and ski
 
 | Part | Rules | Profile and master CVs | Job descriptions | Applications | Tracker | Reports |
 |---|---|---|---|---|---|---|
+| **Main agent with `/setup`** | R | R, W profile after approval | – | – | W, empty tracker only | – |
 | **Main agent with `/apply`** | R, W after approval | R | R, W | R, W after approval | R, W | – |
 | **`cv-reviewer`** | – | – | R | R, CV draft only | – | – |
 | **Main agent with `compare-jobs`** | R | R | R | – | – | – |
@@ -35,7 +37,7 @@ The system has **one main agent and two read-only sub-agents**. Commands and ski
 | Limit | How it works |
 |---|---|
 | Sub-agents cannot change files | **Enforced:** they have no tools for writing or running commands |
-| `compare-jobs` cannot start by itself | **Enforced:** a setting allows only the user to start it |
+| `/setup` and `compare-jobs` cannot start by themselves | **Enforced:** a setting allows only the user to start them |
 | Personal files stay out of Git | **Enforced** by `.gitignore`, unless someone adds them by force |
 | No listed personal data is published | **Enforced** when `scripts/safe-push.sh` is used. It only finds listed words, companies from the tracker, email addresses, phone numbers and common key formats. |
 | Which files a sub-agent reads | **Instructed:** its read tool could technically open other files |
@@ -50,7 +52,8 @@ Instructions guide an AI model but do not guarantee its behavior. That is why th
 |---|---|---|---|
 | `compare-jobs` | User | Ranking and recommended role | Chat. The user then starts `/apply` for the chosen role. |
 | User | `/apply` | Job description, country, track | Chat or saved file |
-| Main agent | `cv-reviewer` | Job description, CV draft, country and track only | Direct message, without the main agent's score or discussion |
+| `/setup` | All later stages | Countries, tracks and personal facts | `profile.md` |
+| Main agent | `cv-reviewer` | Job description, CV draft, country and track with their guidance only | Direct message, without the main agent's score or discussion |
 | `cv-reviewer` | Main agent | Verdict, score, red flags, fixes | Reply, shown unchanged to the user |
 | `/apply` | `interview-prep` | `summary.md` and `tailored-cv.md` | Files in `03-applications/Company_Role/` |
 | `/apply` | `application-report` | Status, score, main gap | `application-tracker.md` |
@@ -74,6 +77,8 @@ The agent never sends an application or a message.
 
 | Problem | What happens |
 |---|---|
+| `profile.md` does not exist | Ask the user to run `/setup` and stop |
+| `profile.md` already exists during `/setup` | Change only the parts the user names, after showing old and new |
 | Country, track or job description is missing | Stop and ask only for what is missing |
 | Master CV cannot be read | Stop and tell the user. Never write a CV from memory. |
 | `cv-reviewer` is not available | The main agent does the review and says that it was not independent |

@@ -32,7 +32,7 @@ If the candidate asks for the full pack at once, give it all.
 6. **Tough questions about the candidate's profile.** Compare the candidate's CV with this role and list the 3-5 questions an interviewer is most likely to probe, for example: reasons for leaving the current job, short stays at previous employers, overlapping roles, a non-technical background for a technical role, or a change of field. For each, write an honest, confident answer that acknowledges the point briefly and moves to a strength or evidence. Never hide or invent facts.
 7. **Questions to ask them.** 5 specific, thoughtful questions about the role, team and company, using the research from step 1 where possible.
 8. **Logistics questions.** Prepare answers for availability, location, notice period, working hours and salary expectations.
-9. **Salary.** Search for current market data for the role, level and country, then give a range, an anchor and suggested wording. Always state the currency, gross or net, and monthly or annual. Defaults: Germany uses gross annual salary (Brutto pro Jahr); Vietnam is often discussed as monthly salary and may be net or gross, so say which the sources use and how to clarify it with the recruiter. Convert when the sources and the conversation use different bases.
+9. **Salary.** Search for current market data for the role, level and country, then give a range, an anchor and suggested wording. Always state the currency, gross or net, and monthly or annual. Follow the Markets table in `profile.md` for how salaries are stated in that country. If gross or net is unclear, say which the sources use and how to clarify it with the recruiter. Convert when the sources and the conversation use different bases.
 10. **Cheat sheet.** On request, or at the end of the prep, give a one-screen summary in the chat: the candidate's 5 key stories as one line each, 3 numbers or results to remember, 2-3 company facts, the tough-question answers in one line each, and the candidate's questions to ask.
 11. **Mock interview on request.** One question at a time, wait for the candidate's answer, then give feedback on structure, specificity, length and tone, plus an improved version.
 12. **After the interview.** On request, draft a thank-you message and help with follow-up and offer comparison.
@@ -43,4 +43,4 @@ If the candidate asks for the full pack at once, give it all.
 - Keep answers natural and human, not stiff or over-polished. Match the company's tone.
 - Give reasons for wanting the role that are about the work, the company and the candidate's growth. Avoid making flexibility or remote work the main reason.
 - Use web search when company, market or salary facts matter, and name the sources briefly.
-- Adapt to the culture of the country: structure and precision are valued in Germany; ownership, initiative and results are valued in Vietnam.
+- Adapt to the culture of the country, using the Markets table in `profile.md`.

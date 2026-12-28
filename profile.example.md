@@ -1,6 +1,24 @@
 # Profile (example)
 
-Copy this file to `profile.md` and replace everything with your own details. `profile.md` is in `.gitignore`, so it stays on your computer.
+Run `/setup` to create your own `profile.md` step by step, or copy this file to `profile.md` and replace everything by hand. `profile.md` is in `.gitignore`, so it stays on your computer.
+
+## Markets
+The countries you apply in. The rows are examples: change, add or remove them.
+
+| Country | What recruiters value | How salaries are stated |
+|---|---|---|
+| Germany | Precision, formal qualifications, certificates, language level, exact keywords, stated years of experience | Gross per year, in euros |
+| Vietnam | Ownership, leadership and tangible results; often flexible on years of experience | Per month, gross or net, so say which |
+
+## Tracks
+The types of role you apply for. Use one short letter or name for each. The rows are examples: change, add or remove them.
+
+| Track | Type of role | Emphasize | Tone down or flag |
+|---|---|---|---|
+| A | Mid-level IT project manager, operations and strategy | End-to-end ownership, stakeholder management, cross-functional delivery, measurable impact | – |
+| B | Junior to mid-level product manager | User discovery, backlog prioritization, roadmap execution, data-driven decisions | – |
+| C | Consulting young professional program | Structured problem-solving, client communication, workshop facilitation, process analysis, adaptability | Experience over a stated limit, often 3 years |
+| D | Assistant role or traineeship | Learning agility, structured execution, documentation, reliable day-to-day support | Senior management wording, signs of overqualification |
 
 ## Contact line
 - **Germany:** alex.example@example.com | +49 000 000 000 | Berlin, Germany
@@ -35,6 +53,7 @@ Facts that must always be described correctly, even if a master CV is out of dat
   - **Link:** [public link, and when to leave it out]
 
 ## Grade
+- **Include when:** [for example, only on track C, or never unless the job asks for it]
 - **German CVs:** `Note: X,X`
 - **English CVs:** `GPA: X.X (German scale, 1.0 = best)`
 

@@ -2,7 +2,7 @@
 
 An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has a separate agent review it and tracks the application. A person approves every CV before it is saved.
 
-It is made of written rules, a command, two agents and three skills. There is no application code, only one small safety script.
+It is made of written rules, two commands, two agents and three skills. There is no application code, only one small safety script.
 
 > This is a cleaned version of a workflow I use myself. All personal data has been removed, and the example is fictional.
 
@@ -63,7 +63,7 @@ flowchart LR
 | Decision | Why |
 |---|---|
 | **Stop when an input is missing** | A wrong guess about the country or role type makes everything after it wrong. |
-| **Separate reviewer agent** | It is given only the job description, the CV, the country and the track. It is not told the first agent's score or the discussion. |
+| **Separate reviewer agent** | It is given only the job description, the CV, and the country and track with their guidance. It is not told the first agent's score or the discussion. |
 | **Facts only** | Fixes may use only facts from the CV or the person's answers. Real gaps are named, not hidden. |
 | **Human approval** | Nothing is saved and no rule changes without a clear yes. |
 | **Check the files before saying "done"** | The agent must confirm that the files and the tracker row exist. |
@@ -71,7 +71,7 @@ flowchart LR
 | **One tracker for all results** | Every application has one row with its status, estimated score and main gap. Follow-up reminders and the search for patterns use the same data. |
 | **Read-only report agent** | It can read the tracker but has no tools to change it. It shows the numbers behind every rate and calls a pattern from fewer than about 10 results an early signal. |
 | **Check before publishing** | A script searches files, file names and commits for listed words, companies from the tracker, email addresses and phone numbers. If it finds one, it stops before committing. |
-| **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. |
+| **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. It also holds the countries and tracks, so other people can use the same rules for their own job search. |
 
 ## Example
 
@@ -84,12 +84,17 @@ The [`example`](example/) folder shows the review step with an invented person a
 ## Set up
 
 1. Install Claude Code and copy this repository.
-2. Copy `profile.example.md` to `profile.md` and fill in your details.
-3. Put your CVs in `01-base-cvs/`.
-4. Open Claude Code in the folder and run:
+2. Open Claude Code in the folder and run `/setup`. It asks for your countries, types of role and experience, shows you a draft of `profile.md` and creates the folders. You can also give it the answers directly:
 
 ```text
-/apply Country: Germany | Track: B
+/setup Countries: Netherlands and Spain | Roles: data analyst, junior data scientist
+```
+
+3. Put your CVs in `01-base-cvs/`, if you have not done so during the setup.
+4. Start your first application with a country and track from your `profile.md`:
+
+```text
+/apply Country: Netherlands | Track: A
 [paste the full job description here]
 ```
 
@@ -100,7 +105,34 @@ If you keep your copy on GitHub, check it for personal data before every push:
 1. Copy `scripts/personal-words.example.txt` to `personal-words.txt` in the main folder and replace the invented entries with your own words.
 2. Run `scripts/safe-push.sh --check` to check only, or `scripts/safe-push.sh "message"` to check, commit and push.
 
-The rules cover Germany and Vietnam and four types of role. Change sections 2 and 3 of `CLAUDE.md` for other markets or roles.
+To add a country or type of role later, run `/setup` again. It changes only the parts you name. The example profile shows my own case: Germany, Vietnam and four types of role.
+
+## Folder structure
+
+After `/setup`, the folder looks like this. The numbers follow the order of the work.
+
+```text
+job-search-agent/
+├── CLAUDE.md                  rules for the whole workflow
+├── ARCHITECTURE.md            parts, permissions, handovers, failures
+├── profile.example.md         template for your profile
+├── .claude/                   commands, agents and skills
+├── scripts/                   check before publishing
+├── example/                   fictional example of the review step
+│
+│   Only on your computer, ignored by Git:
+├── profile.md                 your countries, tracks, contact line and facts
+├── application-tracker.md     one row per application
+├── 01-base-cvs/               your master CVs, which are never edited
+├── 02-job-descriptions/       one file per job: Company_Role.txt
+├── 03-applications/
+│   └── Company_Role/          summary.md and tailored-cv.md
+└── 04-reports/                progress reports
+```
+
+`/apply` reads a CV from `01-` and a job description from `02-`, and saves the approved result in `03-`. The same `Company_Role` name connects `02-`, `03-` and the tracker. The report skill reads the tracker and writes to `04-`.
+
+You will not see the numbered folders on GitHub, because they hold personal data. They have no placeholder files on purpose: Git ignores these folders completely, and `safe-push.sh` stops if a file from one of them would be published.
 
 ## Files
 
@@ -108,7 +140,8 @@ The rules cover Germany and Vietnam and four types of role. Change sections 2 an
 |---|---|
 | `CLAUDE.md` | Rules for the whole workflow |
 | `ARCHITECTURE.md` | Parts, permissions, handovers and failures |
-| `profile.example.md` | Template for personal details |
+| `profile.example.md` | Template for personal details, countries and tracks |
+| `.claude/commands/setup.md` | The `/setup` command, which creates `profile.md` and the folders |
 | `.claude/commands/apply.md` | The `/apply` command, step by step |
 | `.claude/agents/cv-reviewer.md` | The separate CV reviewer |
 | `.claude/agents/application-reporter.md` | The read-only report agent |

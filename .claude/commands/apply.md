@@ -1,6 +1,6 @@
 ---
 description: Check a job description and tailor my CV to it (analysis, fit check, questions, draft, then save after approval)
-argument-hint: "[file in 02-job-descriptions, or paste the job description] | Country: Vietnam or Germany | Track: A, B, C or D"
+argument-hint: "[file in 02-job-descriptions, or paste the job description] | Country: [from profile.md] | Track: [from profile.md]"
 ---
 
 Run the application workflow from `CLAUDE.md` for this job:
@@ -9,12 +9,12 @@ $ARGUMENTS
 
 **Input check: do this first, every time**
 
-Verify all three inputs before any analysis, research or drafting:
+If `profile.md` does not exist, ask me to run `/setup` and stop. Otherwise, verify all three inputs before any analysis, research or drafting:
 
 | Input | Valid values |
 |---|---|
-| (a) Target Country | `Vietnam` or `Germany` |
-| (b) Target Track | `A` Mid-Level PM/Ops, `B` Junior-Mid Product, `C` Consulting Young Professional, `D` Assistant/Traineeship |
+| (a) Target Country | A country in the Markets table in `profile.md` |
+| (b) Target Track | A track in the Tracks table in `profile.md` |
 | (c) Job Description | Pasted text, or a file that exists in `02-job-descriptions/` |
 
 - If any input is missing or ambiguous (for example, two countries, no clear track, or a file that is empty or not found), **STOP immediately**. Ask me only for the missing input and wait for my answer.
@@ -36,7 +36,7 @@ Verify all three inputs before any analysis, research or drafting:
 **Part 2: draft and quality gate, then stop**
 5. Read the matching master CV (`CLAUDE.md`, section 5) and draft the tailored CV in the chat. Follow the title, profile, filtering, GPA and layout rules.
 6. Under the draft, list anything you left out, toned down or could not confirm. Never invent facts, numbers or tools.
-7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description, the CV draft, the country and the track, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes. Then write the final polished CV and have the same reviewer re-check it once for the updated verdict and score.
+7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description, the CV draft, and the country and track with their rows from `profile.md`, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes. Then write the final polished CV and have the same reviewer re-check it once for the updated verdict and score.
 8. Ask me to approve the final polished CV or request changes. **Do not save anything yet.**
 
 **Part 3: save, only after I approve**

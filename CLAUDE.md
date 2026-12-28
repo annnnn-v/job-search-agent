@@ -1,6 +1,6 @@
 # Job Search Agent: Instructions and Guardrails
 
-"I", "me" and "my" mean the person looking for a job. All personal facts are in `profile.md`, which is never committed. If `profile.md` does not exist, ask me to copy `profile.example.md` and fill it in, then stop.
+"I", "me" and "my" mean the person looking for a job. All personal facts are in `profile.md`, which is never committed. It also holds my countries, tracks and market rules. If `profile.md` does not exist and I am not running `/setup`, ask me to run it, then stop.
 
 ## 1. Safety and File Rules
 - **Never delete or overwrite** an existing file or document without my explicit permission.
@@ -12,15 +12,12 @@
 - **Keep personal data private:** never commit `profile.md`, CVs, job descriptions, applications, reports or the tracker.
 
 ## 2. Target Tracks and Seniority
-I name the target track myself (see the input check in section 6). Position the CV for that track:
-- **Track A, mid-level (IT project manager, operations and strategy):** end-to-end ownership, stakeholder management, cross-functional delivery, measurable impact.
-- **Track B, junior to mid-level (product manager):** user discovery, backlog prioritization, roadmap execution, data-driven decisions.
-- **Track C, consulting young professional programs (up to 3 years of experience):** structured problem-solving, client communication, workshop facilitation, process analysis, adaptability.
-- **Track D, assistant roles and traineeships:** learning agility, structured execution, documentation, reliable day-to-day support. Tone down senior management wording.
+- My tracks are in the **Tracks** table in `profile.md`. Only those are valid.
+- I name the target track myself (see the input check in section 6). Position the CV with the "Emphasize" and "Tone down or flag" columns for that track.
 
 ## 3. Market Context
-- **Vietnam:** recruiters are often flexible on years of experience if the CV shows ownership, leadership and tangible results.
-- **Germany:** prioritize precision, formal qualifications, certificates and exact keyword matching, in German or English depending on the job description.
+- My target countries, with what recruiters value and how salaries are stated, are in the **Markets** table in `profile.md`. Only those are valid.
+- If I want to apply in another country or for another type of role, ask me to add it with `/setup` first.
 
 ## 4. Experience Filtering
 - Include only experience that is relevant to the target track.
@@ -39,8 +36,8 @@ I name the target track myself (see the input check in section 6). Position the 
 
 ## 6. Standard Workflow (Follow in Order)
 **Input check (mandatory, before anything else):** whenever I use `/apply`, paste a job description to apply for, or ask for a tailored CV, first verify:
-- **(a) Target country:** `Vietnam` or `Germany`
-- **(b) Target track:** `A`, `B`, `C` or `D`
+- **(a) Target country:** one from the Markets table in `profile.md`
+- **(b) Target track:** one from the Tracks table in `profile.md`
 - **(c) Job description:** pasted text, or a file you can read in `02-job-descriptions/`
 
 If any input is missing or ambiguous, **stop** and ask only for what is missing. Country and track must come from me: never guess them.
@@ -52,7 +49,7 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 3. **Clarifying questions:** ask 2-3 questions where the answer would change the CV. Wait for my answers.
 4. **Tailored CV draft:** rewrite the profile, skills and relevant experience for this job and seniority level.
 5. **Quality gate (mandatory):** in the same reply, have the separate `cv-reviewer` agent review the draft.
-   - **Give the agent only** the full job description, the full CV draft, the country and the track. Do not mention your own score, our discussion, known gaps or my answers.
+   - **Give the agent only** the full job description, the full CV draft, and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.
    - **Show its verdict, score, red flags and fixes unchanged.** If you disagree with a point, say so separately and why.
    - **Final CV:** write the complete CV with the fixes included. Send it to the same reviewer once for an updated verdict and score.
    - **If the agent is not available,** run the review yourself and say that it was not independent.
@@ -60,7 +57,7 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
    - **Then ask for approval.** Save only the approved version.
 
 ## 7. Grades
-- Include my grade only if the job description asks for it or the role is on Track C.
+- Include my grade only if the job description asks for it or the "Include when" line in `profile.md` applies.
 - Use the format in `profile.md` for the language of the CV.
 
 ## 8. CV Layout
