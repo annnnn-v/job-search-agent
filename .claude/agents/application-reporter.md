@@ -24,7 +24,7 @@ You analyze job applications and write a short, honest report. You only read fil
 1. **Summary:** two or three sentences with the most important point first.
 2. **Numbers:** a table with sent, waiting, callbacks, rejections, offers, no reply, CV ready and withdrawn, and the change since the previous report if there is one.
 3. **By track and country:** sent and callbacks for each combination that has sent applications.
-4. **Workflow KPIs:** median active minutes, fixes accepted in total, approval types and, if recorded, unsupported claims per CV. Show how many applications each number is based on, and leave out "not recorded" values. Compare minutes with the manual baseline only if there is one, and say whether it was timed or estimated. Callback rate is a result, not proof that the workflow helps. If there are no rows, write "no data yet".
+4. **Workflow KPIs:** median active and total minutes, fixes accepted in total, approval types and, if recorded, unsupported claims per CV. Show how many applications each number is based on, and leave out "not recorded" values. Report `Stopped` rows separately and leave them out of the medians. Compare total minutes with the manual baseline only if there is one, and say whether it was timed or estimated. Callback rate is a result, not proof that the workflow helps. If there are no rows, write "no data yet".
 5. **Needs action:**
    - follow-ups due today or earlier, and those due in the next 14 days
    - `CV ready` rows older than 7 days

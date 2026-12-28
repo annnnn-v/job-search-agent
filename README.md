@@ -2,7 +2,7 @@
 
 An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has separate agents review it and check its facts, and tracks the application. A person approves every CV before it is saved.
 
-It is made of written rules, two commands, three agents and three skills. There is no application code, only one small safety script.
+It is made of written rules, two commands, three agents and three skills. There is no application code, only two small scripts.
 
 > This is a cleaned version of a workflow I use myself. All personal data has been removed, and the example is fictional.
 
@@ -80,7 +80,7 @@ flowchart LR
 
 ## How I measure it
 
-I record four things for each application: active minutes, reviewer fixes kept in the approved CV, how much I changed before approval, and later the result. The public version can also count unsupported claims found by a separate fact-check agent. Callback rate depends on many things, so I do not treat it as proof that the workflow helps. I will publish totals, without company names, after about 10 applications.
+I record four things for each application: active and total minutes, reviewer fixes kept in the approved CV, how much I changed before approval, and later the result. A script calculates the minutes from the message times in the session log: active time runs from the end of each reply to the next message, and total time includes waiting for the agent. Breaks and other topics are left out. Work outside the chat is not measured. The public version can also count unsupported claims found by a separate fact-check agent. Callback rate depends on many things, so I do not treat it as proof that the workflow helps. I will publish totals, without company names, after about 10 applications.
 
 ## Example
 
@@ -126,7 +126,7 @@ job-search-agent/
 ├── ARCHITECTURE.md            parts, permissions, handovers, failures
 ├── profile.example.md         template for your profile
 ├── .claude/                   commands, agents and skills
-├── scripts/                   check before publishing
+├── scripts/                   check before publishing, time calculation
 ├── example/                   fictional example of the review step
 │
 │   Only on your computer, ignored by Git:
@@ -160,6 +160,7 @@ You will not see the numbered folders on GitHub, because they hold personal data
 | `.claude/skills/compare-jobs/` | Compares two to four roles at the same company, only when the user types `/compare-jobs` |
 | `.claude/skills/interview-prep/` | Interview preparation after an invitation |
 | `scripts/safe-push.sh` | Stops a push if it finds personal data |
+| `scripts/active-time.py` | Calculates active and total minutes for one application |
 | `scripts/personal-words.example.txt` | Example word list with invented entries |
 | `example/` | Fictional example of the review step |
 
@@ -176,6 +177,7 @@ In December 2026 I ran the main workflow once from start to finish, with an inve
 | A job that requires a much higher language level | Recommended skipping it. The reviewer rejected the CV, and rewording did not change the verdict. |
 | Saving | CV, summary and tracker row were correct, and the master CV was unchanged |
 | `safe-push.sh` | 12 checks passed on a separate copy |
+| `active-time.py` | Correct for an invented session log with a question, a break and another topic |
 | `cv-fact-checker` instructions, tested separately with an invented CV | Found all 6 planted problems and accepted correct rewording |
 
 **Not tested in this version yet:** `compare-jobs`, `interview-prep` and `application-report`, the fact check and KPI log as part of `/apply`, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.

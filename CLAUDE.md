@@ -87,8 +87,10 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 - **No duplicates:** if the same company and role already has a row, ask before adding another.
 - **When I report a callback, rejection or offer:** update the status, add the date and any reason to Notes, and set Follow-up to `–`.
 - **KPI log:** when an approved CV is saved, add one row to `kpi-log.md` in the root folder. If the file does not exist, create it with a line `Manual baseline: not recorded` and the columns below. Never commit it.
-  - **Columns:** Date (YYYY-MM-DD), Application, Active Minutes, Fixes Accepted, Unsupported Claims, Approval Type.
-  - **Active minutes:** my own estimate of the time I spent. Ask for it once, with the approval request. If I do not answer, write "not recorded". Never estimate it for me.
+  - **Columns:** Date (YYYY-MM-DD), Application, Active Minutes, Total Minutes, Fixes Accepted, Unsupported Claims, Approval Type.
+  - **Active minutes:** calculate them with `python3 scripts/active-time.py` from the message times in the session log, from `/apply` until I approve the CV or stop. Count the time from the end of each of your replies to my next message. Leave out messages about other topics. If a gap is over 15 minutes, ask me once whether I was working. If the times cannot be read, write "not recorded".
+  - **Total minutes:** the same period, including the time I waited for you, but without breaks I confirm.
+  - **Stopped applications:** if I stop before a CV is approved, add a row with the approval type `Stopped`. Report these separately from finished CVs.
   - **Fixes accepted:** line-by-line fixes from the first review that are still in the approved CV, in the same or similar words, for example "5 of 7". Leave out fixes that needed an answer I did not give.
   - **Unsupported claims:** the number found by the first fact check, before corrections.
   - **Approval type:** compare the approved CV with the first final CV shown to me. `As is` = no change. `Major` = a fact, the positioning or a whole section changed. `Minor` = anything smaller.

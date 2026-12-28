@@ -17,6 +17,7 @@ The system has **one main agent and three read-only sub-agents**. Commands and s
 | **`interview-prep`** | Skill | Prepares interview answers | The user reports a callback |
 | **`application-report`** | Skill | Checks and saves the progress report | The user asks, or a scheduled run starts it |
 | **`application-reporter`** | Sub-agent | Analyzes the tracker and the KPI log, and writes the report text | `application-report` calls it |
+| **`active-time.py`** | Script | Calculates active and total minutes from the session log on this computer | The user approves a CV or stops |
 | **`safe-push.sh`** | Script | Checks for personal data, then commits and pushes | The user or the main agent publishes a change |
 
 ## Permissions matrix
@@ -61,7 +62,7 @@ Instructions guide an AI model but do not guarantee its behavior. That is why th
 | `cv-fact-checker` | Main agent | Number and list of unsupported claims | Reply, shown unchanged to the user |
 | `/apply` | `interview-prep` | `summary.md` and `tailored-cv.md` | Files in `03-applications/Company_Role/` |
 | `/apply` | `application-report` | Status, score, main gap | `application-tracker.md` |
-| `/apply` | `application-report` | Active minutes, accepted fixes, unsupported claims, approval type | `kpi-log.md` |
+| `/apply` | `application-report` | Active and total minutes, accepted fixes, unsupported claims, approval type | `kpi-log.md` |
 | `application-reporter` | `application-report` | Report text | Reply, checked against the tracker and the KPI log, then saved |
 
 Later stages use saved files instead of an earlier chat. They can start in a new session and always use the approved version.
@@ -92,7 +93,8 @@ The agent never sends an application or a message.
 | A strong CV line needs a missing fact | Ask the user. Never invent it. |
 | `application-reporter` is not available | The main agent follows the same instructions and says so |
 | Report numbers do not match the tracker or the KPI log | Correct them and say which ones |
-| The user does not give active minutes | Write "not recorded". Never estimate them. |
+| The message times cannot be read | Write "not recorded". Never estimate them. |
+| A gap between messages is over 15 minutes | Ask the user once whether they were working |
 | A scheduled report fails | The next weekly run tries again, because it looks at the date of the last saved report |
 | The push check finds possible personal data | Stop before committing and show the lines |
 | A file already exists | Ask before replacing it |
