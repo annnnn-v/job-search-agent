@@ -47,7 +47,7 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 1. **Job description breakdown:** core requirements, likely pain points, ATS keywords.
 2. **Market and fit check:** stated must-haves first, then the salary range and skill match with gaps. Recommend apply, maybe or skip.
    - **The recommendation is advice only; I decide.** Flag deal-breakers clearly, then continue and optimize the CV as fully as the facts allow, unless I tell you to stop.
-3. **Clarifying questions:** ask 2-3 questions where the answer would change the CV. Wait for my answers.
+3. **Clarifying questions:** ask 2-3 questions, each about one thing and each based on a specific requirement in this job description. Start with the most important requirements that my CV does not clearly prove, and ask for the missing example, result or number. Name the requirement in the question. If an unknown must-have, such as working hours or location, could rule out the job, ask about that first. Never ask general questions, or anything that `profile.md`, the master CV or my earlier answers already say. Wait for my answers.
 4. **Tailored CV draft:** rewrite the profile, skills and relevant experience for this job and seniority level.
 5. **Quality gate (mandatory):** in the same reply, have the separate `cv-reviewer` agent review the draft.
    - **Give the agent only** the full job description, the full CV draft, and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.

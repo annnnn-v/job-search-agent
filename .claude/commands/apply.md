@@ -31,7 +31,7 @@ If `profile.md` does not exist, ask me to run `/setup` and stop. Otherwise, veri
 1. Job description breakdown: core requirements, likely pain points, ATS keywords. Use the track I gave; if the job description clearly fits another track better, tell me, but do not switch without my approval.
 2. Deal-breaker check: list the stated must-haves (such as degree, language, licence, years of experience, location, work permit) as met, not met or unknown. Use the languages and work permit in `profile.md`. Recommend **apply, maybe or skip**, with the reason. This is advice only: always continue with the next steps and optimize the CV fully, unless I tell you to stop.
 3. Market salary range with sources, and skill match with gaps.
-4. Ask 2-3 clarifying questions, including any unknown must-have. **Stop and wait for my answers.**
+4. Ask 2-3 questions, each about one thing and each based on a specific requirement in this job description. Start with the most important requirements that my CV does not clearly prove, and ask for the missing example, result or number. Name the requirement in the question. If an unknown must-have, such as working hours or location, could rule out the job, ask about that first. Never ask general questions, or anything that `profile.md`, the master CV or my earlier answers already say. **Stop and wait for my answers.**
 
 **Part 2: draft and quality gate, then stop**
 5. Read the matching master CV (`CLAUDE.md`, section 5) and draft the tailored CV in the chat. Follow the title, profile, filtering, GPA and layout rules.
