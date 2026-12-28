@@ -26,6 +26,7 @@
 - Include the personal projects in `profile.md` when the job description matches their conditions.
 - Put personal projects in a separate **Projects** section, never under work experience.
 - Do not claim results that were not measured.
+- **Organisational or system change:** say clearly whether an improvement changed how a team works or how a system is set up. Never let an internal process change sound like system configuration. If it is unclear, ask me.
 
 ## 5. Master CVs
 - `profile.md` says which master CV to use for each country and language. Read it, and never edit it.
