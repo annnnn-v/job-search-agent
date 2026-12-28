@@ -7,7 +7,7 @@
 - Save tailored outputs as new files in `03-applications/Company_Role/`.
 - **One name per application:** use the same `Company_Role` name (for example `ExampleCo_IT-Project-Manager`) for the job description file and the application folder.
 - **Save only after I approve** the CV in the chat. Then add a row to `application-tracker.md` (section 10).
-- Show the full analysis and CV text in the chat first.
+- Show the full analysis and the final CV in the chat before saving, but not the first draft (section 6, step 5).
 - **Before publishing:** push only with `scripts/safe-push.sh`. If it stops, fix the cause. Never remove a word from `personal-words.txt` without asking me.
 - **Keep personal data private:** never commit `profile.md`, CVs, job descriptions, applications, reports, the tracker or `kpi-log.md`.
 
@@ -55,7 +55,8 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
    - For questions about an example, result or number, ask me to type the answer in the chat. Use ready-made options only for yes/no or either/or questions.
 4. **Tailored CV draft:** rewrite the profile, skills and relevant experience for this job and seniority level.
 5. **Quality gate (mandatory):** in the same reply, have the separate `cv-reviewer` agent review the draft.
-   - **Give the agent only** the full job description, the full CV draft, and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.
+   - **Do not show the first draft in the chat.** Save it as a temporary file outside the project, containing only the CV text, and give the reviewer the file path. Show only the review result, the fixes, what was left out or could not be confirmed, any claim that is not in the master CV, and the open questions. Show the full CV once, as the final polished version. Use the same file for the fact check and the re-check, and copy it to the application folder after I approve. If I ask for the draft, show it.
+   - **Give the agent only** the full job description (file path, or the text if it was pasted), the full CV draft (file path), and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.
    - **Show its verdict, score, red flags and fixes unchanged.** If you disagree with a point, say so separately and why.
    - **Reviewer questions:** after the first review, show the result unchanged, then list the reviewer's open questions, leaving out any I have already answered. **Stop and wait for my answers.** Only then write the final CV, using my answers and the reviewer's fixes, and send it for the fact check and the one re-check. If no question is open, continue without stopping.
    - **Final CV:** write the complete CV with my answers and the fixes included.

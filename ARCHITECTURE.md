@@ -56,10 +56,10 @@ Instructions guide an AI model but do not guarantee its behavior. That is why th
 | `compare-jobs` | User | Ranking and recommended role | Chat. The user then starts `/apply` for the chosen role. |
 | User | `/apply` | Job description, country, track | Chat or saved file |
 | `/setup` | All later stages | Countries, tracks and personal facts | `profile.md` |
-| Main agent | `cv-reviewer` | Job description, CV draft, country and track with their guidance only | Direct message, without the main agent's score or discussion |
+| Main agent | `cv-reviewer` | Job description, CV draft, country and track with their guidance only | Direct message with the job description (path or text) and the path of the temporary CV file, without the main agent's score or discussion |
 | `cv-reviewer` | Main agent | Verdict, score, red flags, fixes, open questions | Reply, shown unchanged to the user |
 | User | Main agent | Answers to the reviewer's open questions | Chat, before the final CV is written |
-| Main agent | `cv-fact-checker` | Final CV, master CV, path to `profile.md`, the user's answers | Direct message, without the job description |
+| Main agent | `cv-fact-checker` | Final CV, master CV, path to `profile.md`, the user's answers | Direct message with the path of the temporary CV file, without the job description |
 | `cv-fact-checker` | Main agent | Number and list of unsupported claims | Reply, shown unchanged to the user |
 | `/apply` | `interview-prep` | `summary.md` and `tailored-cv.md` | Files in `03-applications/Company_Role/` |
 | `/apply` | `application-report` | Status, score, main gap | `application-tracker.md` |

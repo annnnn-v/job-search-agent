@@ -38,19 +38,19 @@ If `profile.md` does not exist, ask me to run `/setup` and stop. Otherwise, veri
 **Part 2: draft, review and questions, then stop**
 - **Clear recommendation:** after my answers to the clarifying questions, and again with the final CV, state **Apply** or **Do not apply** in the first line, with the main reason. Give the chances separately. Use "maybe" only if a named missing fact decides it.
 
-5. Read the matching master CV (`CLAUDE.md`, section 5) and draft the tailored CV in the chat. Follow the title, profile, filtering, GPA and layout rules.
-6. Under the draft, list anything you left out, toned down or could not confirm. Never invent facts, numbers or tools.
-7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description, the CV draft, and the country and track with their rows from `profile.md`, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes.
-8. **Reviewer questions:** after the first review, show the result unchanged, then list the reviewer's open questions, leaving out any I have already answered. **Stop and wait for my answers.** Only then write the final CV, using my answers and the reviewer's fixes, and send it for the fact check and the one re-check. If no question is open, continue without stopping.
+5. Read the matching master CV (`CLAUDE.md`, section 5) and write the draft of the tailored CV to a temporary file outside the project, containing only the CV text. **Do not show the draft in the chat**, unless I ask for it. Follow the title, profile, filtering, GPA and layout rules.
+6. With the review result, list anything you left out, toned down or could not confirm, and any claim that is not in the master CV. Never invent facts, numbers or tools.
+7. **Mandatory:** in the same reply, run the Recruiter & Hiring Manager Quality Gate with the separate `cv-reviewer` agent (`CLAUDE.md`, section 6, step 5). Give it only the job description (file path, or the text if it was pasted), the file path of the CV draft, and the country and track with their rows from `profile.md`, and show its result unchanged: scan verdict and ATS score, top 3 red flags, line-by-line fixes.
+8. **Reviewer questions:** after the first review, show the result unchanged, then list the reviewer's open questions, leaving out any I have already answered. **Stop and wait for my answers.** Only then write the final CV, using my answers and the reviewer's fixes, update the temporary file, and send it for the fact check and the one re-check. If no question is open, continue without stopping.
    - **Fact check:** before the re-check, have the separate `cv-fact-checker` agent compare the final CV with the master CV, `profile.md` and my answers. Show its result unchanged. Correct or remove every unsupported claim, or ask me if a fact is missing. Then send the corrected CV to the reviewer for the re-check. If I later ask for a change that adds a new fact, check that line again. If the agent is not available, do the check yourself and say that it was not independent.
    - **Re-check:** have the same reviewer re-check the corrected CV once for the updated verdict and score.
-9. Start with the clear recommendation, then ask me to approve the final polished CV or request changes. **Do not save anything yet.**
+9. Start with the clear recommendation, show the full final CV once, then ask me to approve the final polished CV or request changes. **Do not save anything in the project yet.**
 
 **Part 3: save, only after I approve**
 10. Create these as new files. If one already exists, ask first.
    - `02-job-descriptions/Company_Role.txt`, only if the job description was pasted
    - `03-applications/Company_Role/summary.md`
-   - `03-applications/Company_Role/tailored-cv.md`
+   - `03-applications/Company_Role/tailored-cv.md`, copied from the approved temporary file
 11. Automatically append one row to `application-tracker.md` with today's date and the Status `CV ready`, following `CLAUDE.md`, section 10. Also run `python3 scripts/active-time.py` and add one row to `kpi-log.md`, following `CLAUDE.md`, section 10. Tell me the rows were added, and remind me to tell you when I have applied.
 12. If I later change the CV, offer to update `tailored-cv.md` so that both versions match.
 
