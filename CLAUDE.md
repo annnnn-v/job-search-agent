@@ -9,7 +9,7 @@
 - **Save only after I approve** the CV in the chat. Then add a row to `application-tracker.md` (section 10).
 - Show the full analysis and CV text in the chat first.
 - **Before publishing:** push only with `scripts/safe-push.sh`. If it stops, fix the cause. Never remove a word from `personal-words.txt` without asking me.
-- **Keep personal data private:** never commit `profile.md`, CVs, job descriptions, applications, reports or the tracker.
+- **Keep personal data private:** never commit `profile.md`, CVs, job descriptions, applications, reports, the tracker or `kpi-log.md`.
 
 ## 2. Target Tracks and Seniority
 - My tracks are in the **Tracks** table in `profile.md`. Only those are valid.
@@ -52,8 +52,10 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 5. **Quality gate (mandatory):** in the same reply, have the separate `cv-reviewer` agent review the draft.
    - **Give the agent only** the full job description, the full CV draft, and the country and track with their rows from the Markets and Tracks tables. Send nothing else from `profile.md`. Do not mention your own score, our discussion, known gaps or my answers.
    - **Show its verdict, score, red flags and fixes unchanged.** If you disagree with a point, say so separately and why.
-   - **Final CV:** write the complete CV with the fixes included. Send it to the same reviewer once for an updated verdict and score.
-   - **If the agent is not available,** run the review yourself and say that it was not independent.
+   - **Final CV:** write the complete CV with the fixes included.
+   - **Fact check:** before the re-check, have the separate `cv-fact-checker` agent compare the final CV with the master CV, `profile.md` and my answers. Show its result unchanged. Correct or remove every unsupported claim, or ask me if a fact is missing. Then send the corrected CV to the reviewer for the re-check. If I later ask for a change that adds a new fact, check that line again. If the agent is not available, do the check yourself and say that it was not independent.
+   - **Re-check:** the same reviewer gives an updated verdict and score once.
+   - **If the reviewer is not available,** run the review yourself and say that it was not independent.
    - **Stay truthful:** fixes may only use facts from the master CVs or my answers. Never add skills, numbers or experience to close a gap.
    - **Then ask for approval.** Save only the approved version.
 
@@ -84,6 +86,13 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
   - **Still waiting:** keep `Applied` and set Follow-up to 14 days from today.
 - **No duplicates:** if the same company and role already has a row, ask before adding another.
 - **When I report a callback, rejection or offer:** update the status, add the date and any reason to Notes, and set Follow-up to `–`.
+- **KPI log:** when an approved CV is saved, add one row to `kpi-log.md` in the root folder. If the file does not exist, create it with a line `Manual baseline: not recorded` and the columns below. Never commit it.
+  - **Columns:** Date (YYYY-MM-DD), Application, Active Minutes, Fixes Accepted, Unsupported Claims, Approval Type.
+  - **Active minutes:** my own estimate of the time I spent. Ask for it once, with the approval request. If I do not answer, write "not recorded". Never estimate it for me.
+  - **Fixes accepted:** line-by-line fixes from the first review that are still in the approved CV, in the same or similar words, for example "5 of 7". Leave out fixes that needed an answer I did not give.
+  - **Unsupported claims:** the number found by the first fact check, before corrections.
+  - **Approval type:** compare the approved CV with the first final CV shown to me. `As is` = no change. `Major` = a fact, the positioning or a whole section changed. `Minor` = anything smaller.
+  - Do not add earlier applications later. Do not claim time savings unless the manual baseline was timed, not estimated.
 - **Progress report:** use the `application-report` skill when I ask for a report, or in a scheduled run if I set one up. It has the read-only `application-reporter` agent analyze the tracker and saves the result in `04-reports/YYYY-MM-DD.md`. It never changes the tracker or the rules. I decide which suggestions to accept.
 - **After every callback or rejection, look for patterns** by track, country, score and recurring gaps. Leave out `CV ready` rows. Then suggest specific improvements to this file.
   - State how many applications a pattern is based on. With fewer than about 10 results, call it an early signal.

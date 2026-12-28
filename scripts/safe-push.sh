@@ -10,7 +10,7 @@
 
 GREP=/usr/bin/grep
 [ -x "$GREP" ] || GREP=$(command -v grep)
-PRIVATE_FILES='^(profile\.md|personal-words\.txt|application-tracker\.md|0[1-9]-[^/]*/|archive/|\.claude/hooks/|\.claude/settings\.local\.json)'
+PRIVATE_FILES='^(profile\.md|personal-words\.txt|application-tracker\.md|kpi-log\.md|0[1-9]-[^/]*/|archive/|\.claude/hooks/|\.claude/settings\.local\.json)'
 
 stop() { echo "STOPPED: $1"; echo "Nothing was committed or pushed."; exit 1; }
 

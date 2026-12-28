@@ -1,8 +1,8 @@
 # Job Search Agent
 
-An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has a separate agent review it and tracks the application. A person approves every CV before it is saved.
+An AI agent workflow for job applications, built in [Claude Code](https://claude.com/claude-code). It analyzes a job description, drafts a tailored CV, has separate agents review it and check its facts, and tracks the application. A person approves every CV before it is saved.
 
-It is made of written rules, two commands, two agents and three skills. There is no application code, only one small safety script.
+It is made of written rules, two commands, three agents and three skills. There is no application code, only one small safety script.
 
 > This is a cleaned version of a workflow I use myself. All personal data has been removed, and the example is fictional.
 
@@ -27,8 +27,10 @@ flowchart TD
     D --> E["Clarifying questions"]
     E --> F["Tailored CV draft"]
     F --> G["Review by a separate agent"]
-    G --> H["Final CV and short re-check"]
-    H --> I{"Approved by a person?"}
+    G --> H["Final CV"]
+    H --> FC["Fact check by a separate agent"]
+    FC --> RC["Corrections and short re-check"]
+    RC --> I{"Approved by a person?"}
     I -- Changes needed --> H
     I -- Yes --> J["Save files"]
     J --> K["Application result"]
@@ -40,6 +42,8 @@ flowchart TD
     L --> N{"Rule change approved by a person?"}
     N -- Yes --> U["Update the rules for the next application"]
     N -- No --> V["Keep the current rules"]
+    J -- "adds row: minutes, fixes, approval" --> KL[("kpi-log.md")]
+    KL --> R
     J -- writes --> S[("Shared files<br/>03-applications/<br/>Company_Role/")]
     S -. "reads on demand" .-> P["interview-prep skill<br/>(only after a callback)"]
 ```
@@ -65,6 +69,7 @@ flowchart LR
 | **Stop when an input is missing** | A wrong guess about the country or role type makes everything after it wrong. |
 | **Separate reviewer agent** | It is given only the job description, the CV, and the country and track with their guidance. It is not told the first agent's score or the discussion. |
 | **Facts only** | Fixes may use only facts from the CV or the person's answers. Real gaps are named, not hidden. |
+| **Separate fact-check agent** | The reviewer never sees the master CV, so it cannot notice an unsupported claim. The fact-checker compares every claim with the master CV, the profile and the person's answers. |
 | **Human approval** | Nothing is saved and no rule changes without a clear yes. |
 | **Check the files before saying "done"** | The agent must confirm that the files and the tracker row exist. |
 | **Interview preparation kept separate** | `/apply` follows fixed steps with approval points, while `interview-prep` runs only after a callback. They are connected through the files in `03-applications/Company_Role/`, so preparation starts from the approved CV and does not depend on an earlier chat. |
@@ -72,6 +77,10 @@ flowchart LR
 | **Read-only report agent** | It can read the tracker but has no tools to change it. It shows the numbers behind every rate and calls a pattern from fewer than about 10 results an early signal. |
 | **Check before publishing** | A script searches files, file names and commits for listed words, companies from the tracker, email addresses and phone numbers. If it finds one, it stops before committing. |
 | **Personal data in a separate file** | Rules can be shared, while `profile.md` stays on the computer. It also holds the countries and tracks, so other people can use the same rules for their own job search. |
+
+## How I measure it
+
+I record four things for each application: active minutes, reviewer fixes kept in the approved CV, how much I changed before approval, and later the result. The public version can also count unsupported claims found by a separate fact-check agent. Callback rate depends on many things, so I do not treat it as proof that the workflow helps. I will publish totals, without company names, after about 10 applications.
 
 ## Example
 
@@ -123,6 +132,7 @@ job-search-agent/
 │   Only on your computer, ignored by Git:
 ├── profile.md                 your countries, tracks, contact line and facts
 ├── application-tracker.md     one row per application
+├── kpi-log.md                 one row per approved CV, for measuring
 ├── 01-base-cvs/               your master CVs, which are never edited
 ├── 02-job-descriptions/       one file per job: Company_Role.txt
 ├── 03-applications/
@@ -130,7 +140,7 @@ job-search-agent/
 └── 04-reports/                progress reports
 ```
 
-`/apply` reads a CV from `01-` and a job description from `02-`, and saves the approved result in `03-`. The same `Company_Role` name connects `02-`, `03-` and the tracker. The report skill reads the tracker and writes to `04-`.
+`/apply` reads a CV from `01-` and a job description from `02-`, and saves the approved result in `03-`. The same `Company_Role` name connects `02-`, `03-` and the tracker. The report skill reads the tracker and the KPI log, and writes to `04-`.
 
 You will not see the numbered folders on GitHub, because they hold personal data. They have no placeholder files on purpose: Git ignores these folders completely, and `safe-push.sh` stops if a file from one of them would be published.
 
@@ -144,6 +154,7 @@ You will not see the numbered folders on GitHub, because they hold personal data
 | `.claude/commands/setup.md` | The `/setup` command, which creates `profile.md` and the folders |
 | `.claude/commands/apply.md` | The `/apply` command, step by step |
 | `.claude/agents/cv-reviewer.md` | The separate CV reviewer |
+| `.claude/agents/cv-fact-checker.md` | The read-only fact-check agent |
 | `.claude/agents/application-reporter.md` | The read-only report agent |
 | `.claude/skills/application-report/` | Creates and saves the progress report |
 | `.claude/skills/compare-jobs/` | Compares two to four roles at the same company, only when the user types `/compare-jobs` |
@@ -165,8 +176,9 @@ In December 2026 I ran the main workflow once from start to finish, with an inve
 | A job that requires a much higher language level | Recommended skipping it. The reviewer rejected the CV, and rewording did not change the verdict. |
 | Saving | CV, summary and tracker row were correct, and the master CV was unchanged |
 | `safe-push.sh` | 12 checks passed on a separate copy |
+| `cv-fact-checker` instructions, tested separately with an invented CV | Found all 6 planted problems and accepted correct rewording |
 
-**Not tested in this version yet:** `compare-jobs`, `interview-prep` and `application-report`, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
+**Not tested in this version yet:** `compare-jobs`, `interview-prep` and `application-report`, the fact check and KPI log as part of `/apply`, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
 
 ## Limits
 
