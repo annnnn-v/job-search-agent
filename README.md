@@ -178,9 +178,9 @@ In December 2026 I ran the main workflow once from start to finish, with an inve
 | Saving | CV, summary and tracker row were correct, and the master CV was unchanged |
 | `safe-push.sh` | 12 checks passed on a separate copy |
 | `active-time.py` | Correct for an invented session log with a question, a break and another topic |
-| `cv-fact-checker` instructions, tested separately with an invented CV | Found all 6 planted problems and accepted correct rewording |
+| `cv-fact-checker` in the review steps of `/apply`, with an invented candidate | Found all 8 planted false claims and flagged nothing that was true. Most errors were clear, so subtler ones could still get through. |
 
-**Not tested in this version yet:** `compare-jobs`, `interview-prep` and `application-report`, the fact check and KPI log as part of `/apply`, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
+**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, the KPI log, a full `/apply` run from setup to saving with the fact check included, and the newest wording for the clarifying questions. One successful run does not guarantee the same result every time.
 
 ## Limits
 
