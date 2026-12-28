@@ -40,6 +40,7 @@ description: "Interview preparation (Vorstellungsgespräch, phỏng vấn): role
 ## Style and rules
 - Show everything in the chat. Create files only if the candidate asks.
 - Never invent achievements, numbers or tools. Stay true to the candidate's real experience.
+- **Form of address:** if the candidate has not said how they want to be addressed, ask before writing "Frau" or "Herr". Never guess it from the name.
 - Keep answers natural and human, not stiff or over-polished. Match the company's tone.
 - Give reasons for wanting the role that are about the work, the company and the candidate's growth. Avoid making flexibility or remote work the main reason.
 - Use web search when company, market or salary facts matter, and name the sources briefly.
