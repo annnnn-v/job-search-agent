@@ -182,8 +182,9 @@ In December 2026 I ran the main workflow twice from start to finish, each time w
 | `cv-fact-checker` in the review steps of `/apply`, with an invented candidate | Found all 8 planted false claims and flagged nothing that was true. |
 | Second full run, from `/setup` to saving | The first draft stayed out of the chat, and the run stopped for the reviewer's questions. The fact check found no unsupported claims in the final CV. After the fixes the estimated score rose from 6 to 7, but the verdict stayed Borderline because of real gaps. All files and rows were saved. |
 | `cv-fact-checker` instructions with 9 subtle exaggerations, such as "defined" instead of "tracked" | Found all 9 and flagged nothing that was true |
+| `compare-jobs` with one role, then with three invented roles at one company | With one role, it stopped and asked for another. With three, it found the language level the candidate did not meet, the role that was too senior and a limit on applications that only one ad mentioned. It recommended one role and changed no files. An AI agent followed the skill file, so the command was not typed in a normal session. |
 
-**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, and the KPI minutes in a real application (the second run had no session log of its own, so they were "not recorded"). A few successful runs do not guarantee the same result every time.
+**Not tested in this version yet:** `compare-jobs` with four roles or different companies, `interview-prep`, `application-report`, and the KPI minutes in a real application (the second run had no session log of its own, so they were "not recorded"). A few successful runs do not guarantee the same result every time.
 
 ## Limits
 
