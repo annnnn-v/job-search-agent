@@ -8,7 +8,7 @@ description: "Progress report on all job applications: numbers, callback rate, f
 ## Steps
 1. **Get today's date** and look for the newest `04-reports/YYYY-MM-DD.md`.
 2. **Scheduled runs only:** if the newest report is less than 12 days old, reply "No report due" with the date of the last one, and stop. When the user asks for a report, always continue.
-3. **Run the `application-reporter` agent.** Give it only today's date, the project folder and the path of the newest report, if there is one. If the agent is not available, follow `.claude/agents/application-reporter.md` yourself and say so.
+3. **Run the `application-reporter` agent.** Give it only today's date, the project folder and the path of the newest report from an earlier day, if there is one. If the agent is not available, follow `.claude/agents/application-reporter.md` yourself and say so.
 4. **Check the numbers** against `application-tracker.md` and, if it exists, `kpi-log.md`. If one is wrong, correct it and say which.
 5. **Save the report** as `04-reports/YYYY-MM-DD.md`. If that file exists, ask before replacing it. In a scheduled run, stop instead.
 6. **Show the report in the chat**, then list the suggested rule changes and ask which ones to approve.
