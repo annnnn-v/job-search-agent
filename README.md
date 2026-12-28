@@ -167,7 +167,7 @@ You will not see the numbered folders on GitHub, because they hold personal data
 
 ## What I tested
 
-In December 2026 I ran the main workflow once from start to finish, with an invented candidate and a real public job description.
+In December 2026 I ran the main workflow twice from start to finish, each time with an invented candidate: first with a real public job description, then with the current rules and an invented job. In the second run, an AI agent followed the command and agent files while Claude played the candidate, so it was not a normal session with typed commands.
 
 | Test | Result |
 |---|---|
@@ -179,9 +179,11 @@ In December 2026 I ran the main workflow once from start to finish, with an inve
 | Saving | CV, summary and tracker row were correct, and the master CV was unchanged |
 | `safe-push.sh` | 12 checks passed on a separate copy |
 | `active-time.py` | Correct for an invented session log with a question, a break and another topic |
-| `cv-fact-checker` in the review steps of `/apply`, with an invented candidate | Found all 8 planted false claims and flagged nothing that was true. Most errors were clear, so subtler ones could still get through. |
+| `cv-fact-checker` in the review steps of `/apply`, with an invented candidate | Found all 8 planted false claims and flagged nothing that was true. |
+| Second full run, from `/setup` to saving | The first draft stayed out of the chat, and the run stopped for the reviewer's questions. The fact check found no unsupported claims in the final CV. After the fixes the estimated score rose from 6 to 7, but the verdict stayed Borderline because of real gaps. All files and rows were saved. |
+| `cv-fact-checker` instructions with 9 subtle exaggerations, such as "defined" instead of "tracked" | Found all 9 and flagged nothing that was true |
 
-**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, the KPI log, a full `/apply` run from setup to saving with the fact check included, the newest wording for the clarifying questions, and the stop for the reviewer's questions. One successful run does not guarantee the same result every time.
+**Not tested in this version yet:** `compare-jobs`, `interview-prep`, `application-report`, and the KPI minutes in a real application (the second run had no session log of its own, so they were "not recorded"). A few successful runs do not guarantee the same result every time.
 
 ## Limits
 
