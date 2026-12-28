@@ -1,8 +1,8 @@
 # Architecture
 
-This page shows what each part does, which files it uses, how work is handed over, where a person decides and what happens when something fails. The [README](README.md) shows the workflow as a diagram.
+This page shows what each part does, which files it uses, how work is handed over, where a person decides and what happens when something fails. The [README](README.md) shows the application workflow and the publishing check as diagrams.
 
-The system has **one main agent and two read-only sub-agents**. Commands and skills are not agents: they are written instructions that the main agent follows. A sub-agent works separately, with its own instructions and tools.
+The system has **one main agent and two read-only sub-agents**. Commands and skills are not agents: they are written instructions that the main agent follows. A sub-agent works separately, with its own instructions and tools. Scripts are ordinary code and always run the same steps.
 
 ## Parts and owners
 
@@ -15,6 +15,7 @@ The system has **one main agent and two read-only sub-agents**. Commands and ski
 | **`interview-prep`** | Skill | Prepares interview answers | The user reports a callback |
 | **`application-report`** | Skill | Checks and saves the progress report | The user asks, or a scheduled run starts it |
 | **`application-reporter`** | Sub-agent | Analyzes the tracker and writes the report text | `application-report` calls it |
+| **`safe-push.sh`** | Script | Checks for personal data, then commits and pushes | The user or the main agent publishes a change |
 
 ## Permissions matrix
 
@@ -47,6 +48,7 @@ Instructions guide an AI model but do not guarantee its behavior. That is why th
 
 | From | To | What is passed on | How |
 |---|---|---|---|
+| `compare-jobs` | User | Ranking and recommended role | Chat. The user then starts `/apply` for the chosen role. |
 | User | `/apply` | Job description, country, track | Chat or saved file |
 | Main agent | `cv-reviewer` | Job description, CV draft, country and track only | Direct message, without the main agent's score or discussion |
 | `cv-reviewer` | Main agent | Verdict, score, red flags, fixes | Reply, shown unchanged to the user |
@@ -58,11 +60,13 @@ Later stages use saved files instead of an earlier chat. They can start in a new
 
 ## Where a person decides
 
-1. Country and track, before anything starts
-2. Whether to apply. The recommendation is only advice.
-3. The final CV, before it is saved
-4. Status changes, such as applied, callback or no reply
-5. Every rule change, including suggestions from the report
+1. Which role to apply for, if a company has several
+2. Country and track, before anything starts
+3. Whether to apply. The recommendation is only advice.
+4. The final CV, before it is saved
+5. Status changes, such as applied, callback or no reply
+6. Every rule change, including suggestions from the report
+7. Whether something is personal, when the agent is not sure
 
 The agent never sends an application or a message.
 

@@ -19,6 +19,7 @@ A chat assistant can write a CV quickly, but for real applications I needed more
 
 ```mermaid
 flowchart TD
+    Q["/compare-jobs<br/>(optional, 2 to 4 roles at one company)"] -. "user picks one role" .-> A
     A["/apply with job description, country and track"] --> B{"All three inputs clear?"}
     B -- No --> C["Stop and ask"]
     C --> B
@@ -36,8 +37,23 @@ flowchart TD
     T -- "after a callback or rejection" --> L["Look for patterns and suggest better rules"]
     T -- "every two weeks or on request" --> R["Report by a separate read-only agent"]
     R -- suggestions --> L
+    L --> N{"Rule change approved by a person?"}
+    N -- Yes --> U["Update the rules for the next application"]
+    N -- No --> V["Keep the current rules"]
     J -- writes --> S[("Shared files<br/>03-applications/<br/>Company_Role/")]
     S -. "reads on demand" .-> P["interview-prep skill<br/>(only after a callback)"]
+```
+
+### How changes are published
+
+Applications are never published. Rules and documentation are, and a script checks them first.
+
+```mermaid
+flowchart LR
+    A["Approved change"] --> B{"safe-push.sh: personal data found?"}
+    B -- "Yes, or check failed" --> C["Stop, commit nothing, show the lines"]
+    C -- "fix the cause" --> B
+    B -- No --> D["Commit and push"]
 ```
 
 [ARCHITECTURE.md](ARCHITECTURE.md) shows each part's task, a permissions matrix, the handovers between stages and what happens when something fails.
