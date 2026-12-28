@@ -7,7 +7,7 @@
   python3 scripts/active-time.py --away 7,8:20   7 = away for the whole gap, 8 = away for 20 minutes
   python3 scripts/active-time.py --session A,B   other session, or several for one application
 
-Active = from the end of each reply to the user's next message or answer.
+Active = from the end of each reply to the user's next message, answer or plan decision.
 Total  = the same period including the time the agent worked.
 It only reads the log on this computer and changes nothing.
 """
@@ -15,6 +15,7 @@ import argparse, glob, json, os, re, sys
 from datetime import datetime
 
 LONG_GAP = 15  # minutes
+WAITS_FOR_USER = {"AskUserQuestion": "(answered a question)", "ExitPlanMode": "(approved or rejected a plan)"}
 
 
 def stop(text):
@@ -54,15 +55,15 @@ def events(entries):
         blocks = content if isinstance(content, list) else []
         if e["type"] == "assistant":
             for b in blocks:
-                if b.get("type") == "tool_use" and b.get("name") == "AskUserQuestion":
-                    questions[b["id"]] = when
+                if b.get("type") == "tool_use" and b.get("name") in WAITS_FOR_USER:
+                    questions[b["id"]] = WAITS_FOR_USER[b["name"]]
                     found[(when, "reply_end")] = ""
             if (e["message"].get("stop_reason")) == "end_turn":
                 found[(when, "reply_end")] = ""
             continue
         for b in blocks:
             if b.get("type") == "tool_result" and b.get("tool_use_id") in questions:
-                found[(when, "answer")] = "(answered a question)"
+                found[(when, "answer")] = questions[b["tool_use_id"]]
         text = text_of(content)
         if text.startswith("[Request interrupted"):
             found[(when, "reply_end")] = ""
