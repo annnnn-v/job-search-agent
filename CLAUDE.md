@@ -80,6 +80,7 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 - **Section order:** Profile, Professional Experience, Projects (only if relevant), Core Competencies, Education and Training, Languages.
 - **Job order:** newest first.
 - **Phone format:** international, without a 0 after the country code.
+- **Creating a Google Doc:** only when I ask for one, and only if a Google Drive connector is available. Build a temporary Word file with Core Competencies starting on page 2 and upload it once as a new, converted Google Doc. Give me the link. I check the layout and page breaks myself, so do not export a PDF or upload a second version unless I ask.
 
 ## 9. Interview Preparation (Callback Only)
 - Use the `interview-prep` skill only after I say that I received an interview invitation. Never use it while tailoring a CV.
