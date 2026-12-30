@@ -74,6 +74,9 @@ When all three are clear, run these steps. The detailed order is in `.claude/com
 ## 8. CV Layout
 - All job experience fits on page 1. Skills, education and languages can go on page 2.
 - **Number of bullets:** follow the approximate numbers in `profile.md`. Do not leave a CV half empty while relevant facts from the master CV are unused, but never fill it with repeated or invented points.
+- **The job description comes first:** the bullet numbers and the choice of what to shorten are guidelines. Go above or below them when it helps to show a requirement from the job description more clearly, for example with one extra bullet for a key requirement or a strong result.
+  - **Still fixed:** all job experience fits on page 1, every fact is true and confirmed, and the rules on location, job titles, company facts, grades and personal data stay as they are.
+  - **Tell me:** when you go outside a guideline, say in one line what you changed and which requirement it supports.
 - **Section order:** Profile, Professional Experience, Projects (only if relevant), Core Competencies, Education and Training, Languages.
 - **Job order:** newest first.
 - **Phone format:** international, without a 0 after the country code.
